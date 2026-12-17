@@ -5,9 +5,9 @@ const c = t[lang]; const fmt = (n: number) => n.toLocaleString(lang === 'cs' ? '
 const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'dsc01409'];
 ---
 {kind === 'services' && (<>
-  <h2 class="display text-3xl font-semibold md:text-4xl">{c.servicesH}</h2>
+  <h2 class="display text-3xl font-semibold md:text-4xl">{c.servicesH}</h2><p class="mt-2 text-soft">{c.servicesP}</p>
   <div class="mt-6 grid gap-3 sm:grid-cols-2">{services.map((s) => <div class="rounded-2xl border border-line bg-surface/70 p-4"><h3 class="font-semibold">{s.name[lang]}</h3><p class="mt-1 text-sm text-soft">{s.text[lang]}</p></div>)}</div>
-  <p class="mt-5 text-xs leading-relaxed text-soft">{c.contra}</p></>)}
+  <p class="mt-6 rounded-2xl bg-accent-soft p-4 text-sm leading-relaxed text-soft"><b class="text-text">{c.contraH}.</b>{' '}{c.contra}</p></>)}
 {kind === 'prices' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{c.pricesH}</h2>
   <ul class="mt-6 divide-y divide-line">{prices.map(([cs, en, m, p]) => <li class="flex items-baseline justify-between gap-3 py-2.5 text-sm"><span>{lang === 'cs' ? cs : en}{' '}<span class="text-soft">· {m}{' '}{c.min}</span></span><b class="shrink-0 whitespace-nowrap tabular-nums">{fmt(p)}{' '}{c.czk}</b></li>)}</ul>
