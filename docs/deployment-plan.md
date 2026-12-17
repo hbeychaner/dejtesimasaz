@@ -46,7 +46,7 @@ A static Astro build cannot be "pushed into" WordPress, because WordPress render
 - [ ] `_redirects` file: send the old WordPress URLs (`/masaze/`, `/cenik/`, `/o-mne/`, `/kontakt/`, `/en/...`) to the new pages with permanent (301) redirects so existing Google rankings carry over.
 - [ ] `_headers` file: caching for images and a basic set of security headers.
 - [ ] Check performance and accessibility (Lighthouse), real phones, and keyboard-only use.
-- [ ] Decide `www.dejtesimasaz.cz` vs the bare domain as the main address (the code assumes `www`; the other redirects to it).
+- [x] Main address: the bare domain `dejtesimasaz.cz` (decided). `www` redirects to it.
 
 ### Phase 2: repository and hosting
 - [ ] Push this folder to a **private GitHub repository** (`.env` is already ignored by git).
@@ -81,7 +81,7 @@ Do this at a quiet hour (e.g. early morning), with the old site left intact unti
 1. Option 1 (Cloudflare Pages), 2 (upload to current hosting) or 3 (WordPress theme)?
 2. Who owns and administers Cloudflare, the hosting, and the GitHub repository (yours or his)?
 3. Does Tomáš need to edit text and prices himself, or is "ask you" fine?
-4. Main address: with `www` or without?
+4. ~~Main address~~ decided: bare `dejtesimasaz.cz`.
 
 ## Risks to watch
 
