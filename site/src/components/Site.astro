@@ -3,6 +3,7 @@ import '../styles/global.css';
 import PanelBody from './PanelBody.astro';
 import { t, contact, prices, heroVideo, type Lang } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const c = t[lang];
 const here = lang === 'cs' ? '/' : '/en/';
 const origin = (Astro.site ?? new URL('https://dejtesimasaz.cz')).origin;
@@ -25,38 +26,39 @@ const openRules = kinds.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{b
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{c.title}</title><meta name="description" content={c.desc} />
+  {import.meta.env.PUBLIC_NOINDEX && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={origin + here} />
   <link rel="alternate" hreflang="cs" href={origin + '/'} /><link rel="alternate" hreflang="en" href={origin + '/en/'} /><link rel="alternate" hreflang="x-default" href={origin + '/'} />
   <meta property="og:type" content="website" /><meta property="og:title" content={c.title} /><meta property="og:description" content={c.desc} />
   <meta property="og:image" content={`${origin}/img/${bg}.jpg`} /><meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_GB'} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <script is:inline>
+  <script is:inline define:vars={{ BASE: B }}>
     // First visit to the Czech home page: send visitors whose browser isn't Czech/Slovak (or who picked English before) to /en/.
     // Explicit URLs are never redirected, and crawlers are left alone.
     (function () {
-      if (location.pathname !== '/' || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+      if (location.pathname !== BASE + '/' || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
       var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
       var want = s;
       if (s !== 'cs' && s !== 'en') {
         var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'cs').slice(0, 2).toLowerCase();
         want = l === 'cs' || l === 'sk' ? 'cs' : 'en';
       }
-      if (want === 'en') location.replace('/en/' + location.hash);
+      if (want === 'en') location.replace(BASE + '/en/' + location.hash);
     })();
   </script>
   <style is:global set:html={openRules}></style>
 </head>
 <body class="relative min-h-[100svh] overflow-x-hidden">
   {heroVideo
-    ? <video autoplay muted loop playsinline preload="auto" poster={`/img/${bg}.jpg`} disablepictureinpicture class="fixed inset-0 -z-10 h-full w-full object-cover">
-        {heroVideo.mobile && <source src={heroVideo.mobile} type="video/mp4" media="(max-width: 900px)" />}<source src={heroVideo.desktop} type="video/mp4" /></video>
-    : <img src={`/img/${bg}.jpg`} alt="" fetchpriority="high" class="fixed inset-0 -z-10 h-full w-full object-cover" />}
+    ? <video autoplay muted loop playsinline preload="auto" poster={`${B}/img/${bg}.jpg`} disablepictureinpicture class="fixed inset-0 -z-10 h-full w-full object-cover">
+        {heroVideo.mobile && <source src={B + heroVideo.mobile} type="video/mp4" media="(max-width: 900px)" />}<source src={B + heroVideo.desktop} type="video/mp4" /></video>
+    : <img src={`${B}/img/${bg}.jpg`} alt="" fetchpriority="high" class="fixed inset-0 -z-10 h-full w-full object-cover" />}
   <div class="fixed inset-0 -z-10 bg-gradient-to-t from-[#2b1a10]/80 via-[#4a3020]/25 to-[#2b1a10]/35"></div>
 
   <div class="glass fixed top-4 right-4 z-40 flex rounded-full p-1 text-xs font-semibold" role="group" aria-label="Language">
-    <a href="/" hreflang="cs" data-lang="cs" aria-current={lang === 'cs' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">CS</a>
-    <a href="/en/" hreflang="en" data-lang="en" aria-current={lang === 'en' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">EN</a>
+    <a href={B + '/'} hreflang="cs" data-lang="cs" aria-current={lang === 'cs' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">CS</a>
+    <a href={B + '/en/'} hreflang="en" data-lang="en" aria-current={lang === 'en' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">EN</a>
   </div>
 
   <main class="flex min-h-[100svh] items-end px-6 pb-32 text-white md:px-14 md:pb-36">

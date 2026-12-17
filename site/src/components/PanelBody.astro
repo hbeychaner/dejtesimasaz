@@ -1,6 +1,7 @@
 ---
 import { t, services, prices, contact, type Lang } from '../data/content';
 const { kind, lang } = Astro.props as { kind: string; lang: Lang };
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const c = t[lang]; const fmt = (n: number) => n.toLocaleString(lang === 'cs' ? 'cs-CZ' : 'en-GB').replace(/\u00a0/g, ' ');
 const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'dsc01409'];
 ---
@@ -13,14 +14,14 @@ const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'ds
   <ul class="mt-6 divide-y divide-line">{prices.map(([cs, en, m, p]) => <li class="flex items-baseline justify-between gap-3 py-2.5 text-sm"><span>{lang === 'cs' ? cs : en}{' '}<span class="text-soft">· {m}{' '}{c.min}</span></span><b class="shrink-0 whitespace-nowrap tabular-nums">{fmt(p)}{' '}{c.czk}</b></li>)}</ul>
   <p class="mt-6 rounded-2xl bg-accent-soft p-4 text-sm text-soft"><b class="text-text">{c.giftH}.</b>{' '}{c.gift}</p></>)}
 {kind === 'about' && (<>
-  <img src="/img/tomas.jpg" alt="Tomáš Kubiena" class="aspect-[16/9] w-full rounded-2xl object-cover object-top" />
+  <img src={B + '/img/tomas.jpg'} alt="Tomáš Kubiena" class="aspect-[16/9] w-full rounded-2xl object-cover object-top" />
   <h2 class="display mt-6 text-3xl font-semibold md:text-4xl">{c.aboutH}</h2><div class="mt-4 space-y-3 text-soft">{c.aboutP.map((p) => <p>{p}</p>)}</div></>)}
 {kind === 'gallery' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{c.galleryH}</h2><p class="mt-2 text-soft">{c.galleryP}</p>
-  <div class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">{gallery.map((g) => <img src={`/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover" />)}</div></>)}
+  <div class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">{gallery.map((g) => <img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover" />)}</div></>)}
 {kind === 'contact' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{c.contactH}</h2><p class="mt-3 text-soft">{c.contactP}</p>
   <a href={`tel:${contact.phoneHref}`} class="display mt-6 block text-4xl font-semibold text-accent">{contact.phone}</a>
   <p class="mt-3 text-soft"><a href={`mailto:${contact.email}`}>{contact.email}</a><br />{contact.street}, {contact.city}</p>
   <p class="mt-6 text-sm text-soft"><b class="text-text">{c.find}.</b>{' '}{c.findP}</p>
-  <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium"><a href={contact.mapy} class="text-accent underline underline-offset-4">Mapy.cz →</a><a href={contact.map} class="text-accent underline underline-offset-4">Google Maps →</a><a href={lang === 'cs' ? '/privacy/' : '/en/privacy/'} class="text-soft underline underline-offset-4">{c.privacy}</a></p></>)}
+  <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium"><a href={contact.mapy} class="text-accent underline underline-offset-4">Mapy.cz →</a><a href={contact.map} class="text-accent underline underline-offset-4">Google Maps →</a><a href={B + (lang === 'cs' ? '/privacy/' : '/en/privacy/')} class="text-soft underline underline-offset-4">{c.privacy}</a></p></>)}
