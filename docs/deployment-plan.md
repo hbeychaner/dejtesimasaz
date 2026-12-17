@@ -1,0 +1,94 @@
+# Deployment plan: dejtesimasaz.cz
+
+Status: draft for discussion. Written from public information only (DNS, HTTP headers, the public WordPress REST API). No logins to WordPress, hosting or Cloudflare have been used.
+
+## What we know
+
+| Fact | Evidence | Why it matters |
+|---|---|---|
+| DNS is on Cloudflare (`lovisa` / `gannon` nameservers) | `dig NS` | We can switch the site over instantly and roll back instantly. |
+| `dejtesimasaz.cz`, `www` and `staging` all resolve to Cloudflare proxy IPs | `dig A` | Traffic already passes through Cloudflare. The origin server sits behind it. |
+| Origin is PHP 8.4 WordPress behind a "StackCDN" cache | response headers | Shared WordPress hosting (provider to confirm). |
+| Mail is hosted at `savana.cz` (MX), with a Brevo verification TXT record | `dig MX/TXT` | **Do not touch MX/TXT/SPF/DKIM records.** The mailbox `info@dejtesimasaz.cz` must keep working. |
+| Staging runs Polylang, Contact Form 7, Spectra/Astro, Staatic | `/wp-json/` namespaces | Staatic is a WordPress-to-static exporter. We don't need it, since the new site is built separately. |
+| The new site is static HTML (Astro), built into `site/dist/` | repo | It needs only a static host. It has no PHP, database or plugins. |
+
+## "Pushing to WordPress": the three real options
+
+A static Astro build cannot be "pushed into" WordPress, because WordPress renders pages with PHP and a database. These are the ways to publish it:
+
+1. **Static host, WordPress retired (recommended).** Host `site/dist/` on Cloudflare Pages (or GitHub Pages), point the domain at it, and eventually cancel the WordPress hosting.
+   - Free, fastest, nothing to patch or hack. No logins, plugins or PHP updates to maintain.
+   - Rollback is a one-minute DNS or custom-domain change.
+   - Trade-off: Tomáš can no longer edit in the WordPress dashboard. See "Editing content" below for a friendlier replacement.
+2. **Upload the build to the existing hosting (keeps what he pays for today).** Put the contents of `site/dist/` in the web root via the host's file manager or SFTP, replacing WordPress for the main domain.
+   - Works with no new accounts, but we maintain two things: the files and the leftover WordPress.
+   - It needs care: WordPress's `.htaccess` rewrite rules and Polylang's `/en/` paths can clash with the static files. Do it in a separate document root or subdomain first.
+   - Choose this only if the paid hosting must stay in use.
+3. **Rebuild the design as a WordPress theme.** Possible (blank block theme, Polylang for CZ/EN), and Tomáš would keep WordPress editing.
+   - It is the most work by far and brings back what we're moving away from: PHP, plugin updates, security patching, slower pages.
+   - Not recommended unless he insists on the WordPress dashboard.
+
+**Recommendation:** option 1, with Cloudflare Pages. DNS is already on Cloudflare, so there is nothing new to set up for the domain.
+
+## Plan (option 1)
+
+### Phase 0: confirm facts and take backups (no risk, about an hour)
+- [ ] Confirm who owns each account: domain registrar, Cloudflare, WordPress hosting, mail (`savana.cz`). Ideally the **business owner owns them all** and you are added as a member.
+- [ ] Confirm which hosting provider runs WordPress, what it costs, and when it renews.
+- [ ] Take a full WordPress backup (files and database) from the host, and keep a copy off the server. The staging content is already mirrored in `mirror/`, but this is not a full backup.
+- [ ] Export the old live site's URLs (Search Console, or a crawl) so no old page is forgotten.
+
+### Phase 1: finish the site before launch
+- [ ] Tomáš reviews all text: health wording (to be raised with him), English, privacy page and the company ID (IČO) that may be needed there.
+- [ ] Real favicon and social-share image (current ones are placeholders).
+- [ ] A custom 404 page.
+- [ ] `_redirects` file: send the old WordPress URLs (`/masaze/`, `/cenik/`, `/o-mne/`, `/kontakt/`, `/en/...`) to the new pages with permanent (301) redirects so existing Google rankings carry over.
+- [ ] `_headers` file: caching for images and a basic set of security headers.
+- [ ] Check performance and accessibility (Lighthouse), real phones, and keyboard-only use.
+- [ ] Decide `www.dejtesimasaz.cz` vs the bare domain as the main address (the code assumes `www`; the other redirects to it).
+
+### Phase 2: repository and hosting
+- [ ] Push this folder to a **private GitHub repository** (`.env` is already ignored by git).
+- [ ] Create a Cloudflare Pages project connected to the repo: root directory `site`, build command `npm run build`, output directory `dist`, Node version pinned.
+- [ ] Every branch then gets its own preview address (`something.pages.dev`) to share with Tomáš for approval.
+- [ ] Optionally point `staging.dejtesimasaz.cz` at the new site's preview, replacing the old staging WordPress (keep a copy first).
+
+### Phase 3: editing content later (optional, can be after launch)
+Today, text and prices live in `site/src/data/content.ts`. To let Tomáš change prices himself:
+- Move prices and text into plain data files.
+- Add a browser-based editor such as **Pages CMS**. Your personal site already has a `.pages.yml`, so you know it. He logs in, edits a price, and saves. A rebuild publishes the change in about a minute.
+- Alternative: he messages you the change and you edit. Fine if updates are rare.
+
+### Phase 4: launch day
+Do this at a quiet hour (e.g. early morning), with the old site left intact until step 6.
+1. Final backup, and a last review of the preview address by Tomáš.
+2. In Cloudflare Pages, add the custom domains (`www` and the bare domain). Cloudflare creates the DNS records and the HTTPS certificate.
+3. **Do not edit any MX, SPF, DKIM or TXT records.** Only the `A`/`AAAA`/`CNAME` records for the website change. Send a test email to `info@dejtesimasaz.cz` afterwards.
+4. Check in a private window, on desktop and phone: `/`, `/en/`, the privacy pages, the phone link, the old URLs redirecting, and the language switch.
+5. Submit the new `sitemap.xml` in Google Search Console and use the URL Inspection tool on the home page.
+6. Keep the WordPress hosting running (untouched) for about 30 days as the fallback.
+- **Rollback:** point the DNS records back to the old origin in Cloudflare. It takes effect within a minute or two.
+
+### Phase 5: after launch
+- [ ] Update Google Business Profile and any directory listings (Firmy.cz, Mapy.cz) to the new address and wording.
+- [ ] Watch Search Console for crawl errors, mainly redirects that point nowhere.
+- [ ] After about 30 days with no problems, cancel the old WordPress hosting. Keep the backup from Phase 0 and the `mirror/` folder.
+- [ ] Later: hero video (the slot is built in), then the booking and calendar module.
+
+## Decisions needed
+
+1. Option 1 (Cloudflare Pages), 2 (upload to current hosting) or 3 (WordPress theme)?
+2. Who owns and administers Cloudflare, the hosting, and the GitHub repository (yours or his)?
+3. Does Tomáš need to edit text and prices himself, or is "ask you" fine?
+4. Main address: with `www` or without?
+
+## Risks to watch
+
+| Risk | Mitigation |
+|---|---|
+| Email stops working after a DNS change | Never edit MX/TXT records. Send a test email right after the switch. |
+| Losing Google rankings | 301 redirects from every old URL; submit the sitemap; keep the same address and titles. |
+| Text inside popups is hidden until opened, which can hold back search ranking | Structured data already lists prices and contact details. If local search matters, add visible text or a page per massage. |
+| Health-claim wording | Review with Tomáš before launch. |
+| Nobody can edit the site | Phase 3, or agree that changes go through you. |
