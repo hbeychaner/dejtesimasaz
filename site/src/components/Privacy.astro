@@ -1,0 +1,18 @@
+---
+import '../styles/global.css';
+import { privacy, type Lang } from '../data/content';
+const { lang } = Astro.props as { lang: Lang }; const p = privacy[lang]; const home = lang === 'cs' ? '/' : '/en/';
+---
+<!doctype html>
+<html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="index,follow" />
+<title>{p.title} – Tomáš Kubiena</title><link rel="icon" href="/favicon.svg" type="image/svg+xml" /></head>
+<body class="relative min-h-[100svh]">
+  <img src="/img/dsc01424.jpg" alt="" class="fixed inset-0 -z-10 h-full w-full object-cover" /><div class="fixed inset-0 -z-10 bg-[#2b1a10]/60 backdrop-blur-sm"></div>
+  <main class="mx-auto max-w-2xl px-4 py-10 md:py-16">
+    <article class="glass rounded-[2rem] p-8 md:p-12">
+      <a href={home} class="text-sm text-accent">{p.back}</a>
+      <h1 class="display mt-5 text-4xl font-semibold">{p.title}</h1>
+      {p.h.map(([h, body]) => <section class="mt-7"><h2 class="font-semibold">{h}</h2><p class="mt-1.5 leading-relaxed text-soft">{body}</p></section>)}
+    </article>
+  </main>
+</body></html>

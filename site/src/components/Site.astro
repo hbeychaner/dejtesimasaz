@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import PanelBody from './PanelBody.astro';
+import { t, contact, prices, heroVideo, type Lang } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const c = t[lang];
+const here = lang === 'cs' ? '/' : '/en/';
+const origin = (Astro.site ?? new URL('https://www.dejtesimasaz.cz')).origin;
+const kinds = ['services', 'prices', 'about', 'gallery', 'contact'] as const;
+const nav = kinds.map((k) => [k, c.nav[k]] as const);
+const closeLabel = lang === 'cs' ? 'Zavřít' : 'Close';
+const bg = 'dsc01424';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'HealthAndBeautyBusiness', name: 'Tomáš Kubiena – Dejte si masáž',
+  description: c.desc, telephone: contact.phone, email: contact.email, url: origin + here, inLanguage: c.htmlLang,
+  image: `${origin}/img/${bg}.jpg`, priceRange: '600–2200 Kč',
+  address: { '@type': 'PostalAddress', streetAddress: contact.street, addressLocality: 'Praha 6', addressCountry: 'CZ' },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: c.pricesH, itemListElement: prices.map(([cs, en, m, p]) => ({
+    '@type': 'Offer', priceCurrency: 'CZK', price: p, itemOffered: { '@type': 'Service', name: `${lang === 'cs' ? cs : en} (${m} min)` } })) },
+};
+const openRules = kinds.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{background:var(--color-accent);color:var(--color-on-accent)}`).join('\n');
+---
+<!doctype html>
+<html lang={c.htmlLang}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{c.title}</title><meta name="description" content={c.desc} />
+  <link rel="canonical" href={origin + here} />
+  <link rel="alternate" hreflang="cs" href={origin + '/'} /><link rel="alternate" hreflang="en" href={origin + '/en/'} /><link rel="alternate" hreflang="x-default" href={origin + '/'} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={c.title} /><meta property="og:description" content={c.desc} />
+  <meta property="og:image" content={`${origin}/img/${bg}.jpg`} /><meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_GB'} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline>
+    // First visit to the Czech home page: send visitors whose browser isn't Czech/Slovak (or who picked English before) to /en/.
+    // Explicit URLs are never redirected, and crawlers are left alone.
+    (function () {
+      if (location.pathname !== '/' || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+      var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+      var want = s;
+      if (s !== 'cs' && s !== 'en') {
+        var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'cs').slice(0, 2).toLowerCase();
+        want = l === 'cs' || l === 'sk' ? 'cs' : 'en';
+      }
+      if (want === 'en') location.replace('/en/' + location.hash);
+    })();
+  </script>
+  <style is:global set:html={openRules}></style>
+</head>
+<body class="relative min-h-[100svh] overflow-x-hidden">
+  {heroVideo
+    ? <video autoplay muted loop playsinline preload="auto" poster={`/img/${bg}.jpg`} disablepictureinpicture class="fixed inset-0 -z-10 h-full w-full object-cover">
+        {heroVideo.mobile && <source src={heroVideo.mobile} type="video/mp4" media="(max-width: 900px)" />}<source src={heroVideo.desktop} type="video/mp4" /></video>
+    : <img src={`/img/${bg}.jpg`} alt="" fetchpriority="high" class="fixed inset-0 -z-10 h-full w-full object-cover" />}
+  <div class="fixed inset-0 -z-10 bg-gradient-to-t from-[#2b1a10]/80 via-[#4a3020]/25 to-[#2b1a10]/35"></div>
+
+  <div class="glass fixed top-4 right-4 z-40 flex rounded-full p-1 text-xs font-semibold" role="group" aria-label="Language">
+    <a href="/" hreflang="cs" data-lang="cs" aria-current={lang === 'cs' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">CS</a>
+    <a href="/en/" hreflang="en" data-lang="en" aria-current={lang === 'en' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">EN</a>
+  </div>
+
+  <main class="flex min-h-[100svh] items-end px-6 pb-32 text-white md:px-14 md:pb-36">
+    <div class="max-w-3xl">
+      <p class="label text-[#f6e3cf] [text-shadow:0_1px_8px_rgb(0_0_0/.5)]">{c.eyebrow}</p>
+      <h1 class="display mt-4 text-5xl leading-[.98] font-light [text-shadow:0_2px_24px_rgb(0_0_0/.25)] md:text-8xl">{c.h1a}<br /><em>{c.h1b}</em></h1>
+      <p class="mt-6 max-w-xl text-lg text-white/90">{c.lead}</p>
+    </div>
+  </main>
+
+  {kinds.map((k) => (
+    <div id={k} class="sheet fixed inset-0 z-20 items-center justify-center px-3 pt-16 pb-24 md:pb-28" role="dialog" aria-modal="true" aria-label={c.nav[k]}>
+      <a href="#" aria-label={closeLabel} tabindex="-1" class="absolute inset-0 cursor-default bg-[#1b0f0b]/45 backdrop-blur-sm"></a>
+      <article class="panel glass relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] text-text shadow-2xl shadow-black/30">
+        <a href="#" aria-label={closeLabel} title={closeLabel} class="absolute top-3 right-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface/70 text-lg leading-none text-soft transition hover:bg-accent hover:text-on-accent">✕</a>
+        <div class="panel-scroll min-h-0 flex-1 overflow-y-auto px-7 py-8 md:px-11 md:py-10"><PanelBody kind={k} lang={lang} /></div>
+      </article>
+    </div>
+  ))}
+
+  <nav class="glass fixed bottom-4 left-1/2 z-30 flex w-[calc(100vw-1.5rem)] max-w-max -translate-x-1/2 justify-between gap-0.5 overflow-x-auto rounded-full p-1 shadow-xl shadow-black/20 [scrollbar-width:none] md:bottom-6 md:w-auto md:gap-1 md:p-1.5" aria-label="Menu">
+    {nav.map(([k, l]) => <a href={`#${k}`} class="rounded-full px-2 py-2.5 text-[.74rem] font-medium whitespace-nowrap text-text transition hover:bg-accent hover:text-on-accent min-[400px]:px-2.5 min-[400px]:text-[.8rem] md:px-4 md:text-sm">{l}</a>)}
+    <a href={`tel:${contact.phoneHref}`} class="shrink-0 rounded-full bg-accent px-3 py-2.5 text-[.8rem] font-semibold whitespace-nowrap text-on-accent md:px-4 md:text-sm"><span class="md:hidden" aria-hidden="true">☎</span><span class="sr-only md:not-sr-only">{c.call}</span></a>
+  </nav>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-lang]').forEach(function (a) { a.addEventListener('click', function (e) {
+        try { localStorage.setItem('lang', a.dataset.lang); } catch (x) {}
+        e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && location.hash) location.hash = ''; });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+import Head from '../../components/Head.astro';
+import { t, services, prices, contact } from '../../data/content';
+const c = t.cs; const fmt = (n:number)=>n.toLocaleString('cs-CZ').replace(/\u00a0/g,' ');
+const tabs = [['masaze','Masáže'],['cenik','Ceník'],['omne','O mně'],['kontakt','Kontakt']];
+---
+<html lang="cs"><head><Head />
+<style>
+  .panel{display:none} .panel:target{display:block} body:has(.panel:target) #intro{display:none}
+  .panel:target{animation:pop .5s cubic-bezier(.2,.7,.2,1) both} @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+</style></head>
+<body style="--color-bg:#fbf8f2" class="relative min-h-screen overflow-x-hidden">
+<img src="/img/dsc01411.jpg" alt="" class="fixed inset-0 -z-10 h-full w-full object-cover" />
+<div class="fixed inset-0 -z-10 bg-[#f4efe4]/55"></div>
+<div class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-5 py-10">
+  <div id="intro" class="glass w-full rounded-[2.5rem] p-10 text-center shadow-2xl shadow-black/10 md:p-14">
+    <img src="/img/tomas.jpg" alt="" class="mx-auto h-24 w-24 rounded-full object-cover object-top" />
+    <h1 class="display mt-6 text-5xl font-semibold md:text-6xl">Tomáš Kubiena</h1>
+    <p class="label mt-3 text-accent">Masér · Praha 6 · Břevnov</p>
+    <p class="mx-auto mt-6 max-w-md text-soft">{c.lead}</p>
+    <nav class="mt-9 flex flex-wrap justify-center gap-2">{tabs.map(([id,l])=><a href={`#${id}`} class="rounded-full border border-line bg-surface/80 px-6 py-2.5 text-sm font-medium transition hover:bg-accent hover:text-on-accent">{l}</a>)}</nav>
+  </div>
+
+  <article id="masaze" class="panel glass w-full rounded-[2.5rem] p-8 md:p-12"><h2 class="display text-4xl font-semibold">{c.servicesH}</h2>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2">{services.map(s=><div class="rounded-2xl border border-line bg-surface/80 p-4"><h3 class="font-semibold">{s.name.cs}</h3><p class="mt-1 text-sm text-soft">{s.text.cs}</p></div>)}</div><a href="#" class="mt-8 inline-block text-sm text-accent">← Zpět</a></article>
+  <article id="cenik" class="panel glass w-full rounded-[2.5rem] p-8 md:p-12"><h2 class="display text-4xl font-semibold">Ceník</h2>
+    <ul class="mt-6 divide-y divide-line">{prices.map(([n,,m,p])=><li class="flex justify-between gap-3 py-2.5 text-sm"><span>{n} <span class="text-soft">· {m} min</span></span><b class="tabular-nums">{fmt(p)} Kč</b></li>)}</ul><a href="#" class="mt-8 inline-block text-sm text-accent">← Zpět</a></article>
+  <article id="omne" class="panel glass w-full rounded-[2.5rem] p-8 md:p-12"><img src="/img/tomas.jpg" alt="" class="aspect-[16/9] w-full rounded-2xl object-cover object-top" /><h2 class="display mt-6 text-4xl font-semibold">{c.aboutH}</h2><div class="mt-4 space-y-3 text-soft">{c.aboutP.map(p=><p>{p}</p>)}</div><a href="#" class="mt-8 inline-block text-sm text-accent">← Zpět</a></article>
+  <article id="kontakt" class="panel glass w-full rounded-[2.5rem] p-8 md:p-12"><h2 class="display text-4xl font-semibold">Objednejte se</h2><p class="mt-3 text-soft">{c.contactP}</p>
+    <a href={`tel:${contact.phoneHref}`} class="display mt-6 block text-4xl font-semibold text-accent">{contact.phone}</a><p class="mt-3 text-soft">{contact.email}<br />{contact.street}, {contact.city}</p><a href="#" class="mt-8 inline-block text-sm text-accent">← Zpět</a></article>
+</div></body></html>

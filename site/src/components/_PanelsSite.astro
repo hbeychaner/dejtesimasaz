@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import PanelBody from './PanelBody.astro';
+import { t, contact, heroVideo, type Lang } from '../data/content';
+const { v } = Astro.props as { v: 'glass' | 'dusk' | 'rail' | 'dock' | 'dockdusk' | 'docksand' };
+const langs: Lang[] = ['cs', 'en'];
+const kinds = [['services', 'services'], ['prices', 'prices'], ['about', 'about'], ['gallery', 'gallery'], ['contact', 'contact']] as const;
+const theme: Record<string, string> = {
+  glass: '', 
+  dusk: '--color-bg:#2a1d1a;--color-surface:#3a2a22;--color-muted:#3a2a22;--color-line:#5c4538;--color-text:#f6ece0;--color-soft:#d2bfac;--color-accent:#e8be82;--color-accent-hover:#f3d19f;--color-accent-soft:#4b3727;--color-on-accent:#2a1d1a',
+  dockdusk: '--color-bg:#2a1d1a;--color-surface:#3a2a22;--color-muted:#3a2a22;--color-line:#5c4538;--color-text:#f6ece0;--color-soft:#d2bfac;--color-accent:#e8be82;--color-accent-hover:#f3d19f;--color-accent-soft:#4b3727;--color-on-accent:#2a1d1a',
+  docksand: '--color-bg:#f4ead9;--color-surface:#fbf5ea;--color-muted:#ecdfc9;--color-line:#dccbb2;--color-text:#3a2a20;--color-soft:#7a6555;--color-accent:#8a5a3b;--color-accent-hover:#6e4529;--color-accent-soft:#ecd9c0;--color-on-accent:#fff8ee',
+  rail: '--color-bg:#f2f5f0;--color-accent:#2f6b57;--color-accent-hover:#245444;--color-accent-soft:#dcebe4;',
+  dock: '--color-bg:#fbf6ee;--color-accent:#9a5b3c;--color-accent-hover:#7d482d;--color-accent-soft:#f1e1d4;',
+}; 
+const bg = { glass: 'dsc01411', dusk: 'dsc01458', rail: 'dsc01396', dock: 'dsc01424', dockdusk: 'dsc01424', docksand: 'dsc01424' }[v];
+const overlay = { glass: 'bg-[#f4efe4]/55', dusk: 'bg-[#1b0f0b]/65', rail: 'bg-white/30', dock: 'bg-gradient-to-t from-black/70 via-black/10 to-black/20', dockdusk: 'bg-gradient-to-t from-[#1b0f0b]/85 via-[#2a1d1a]/30 to-[#1b0f0b]/40', docksand: 'bg-gradient-to-t from-[#2b1a10]/80 via-[#4a3020]/25 to-[#2b1a10]/35' }[v];
+const isDock = v.startsWith('dock');
+const panelPos = isDock ? 'fixed inset-x-3 top-20 bottom-28 mx-auto max-w-2xl overflow-auto' : v === 'rail' ? 'w-full max-h-[calc(100vh-3rem)] overflow-auto' : 'w-full';
+---
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Tomáš Kubiena – Dejte si masáž</title>
+  <script is:inline>
+    (function () {
+      var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+      var l = s === 'cs' || s === 'en' ? s : null;
+      if (!l) { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'cs'];
+        var p = (list[0] || 'cs').slice(0, 2).toLowerCase(); l = p === 'cs' || p === 'sk' ? 'cs' : 'en'; }
+      document.documentElement.lang = l;
+    })();
+  </script>
+  <style is:global>
+    html[lang=cs] [data-l=en], html[lang=en] [data-l=cs] { display: none !important; }
+    .panel { display: none; outline: none; } .panel:target { display: block; animation: pop .45s cubic-bezier(.2,.7,.2,1) both; }
+    .wrap:has(.panel:target) .intro { display: none; }
+    @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body style={theme[v]} class="relative min-h-screen overflow-x-hidden">
+  {heroVideo && isDock
+    ? <video autoplay muted loop playsinline preload="auto" poster={`/img/${bg}.jpg`} disablepictureinpicture class="fixed inset-0 -z-10 h-full w-full object-cover">
+        {heroVideo.mobile && <source src={heroVideo.mobile} type="video/mp4" media="(max-width: 900px)" />}<source src={heroVideo.desktop} type="video/mp4" /></video>
+    : <img src={`/img/${bg}.jpg`} alt="" class="fixed inset-0 -z-10 h-full w-full object-cover" />}
+  <div class={`fixed inset-0 -z-10 ${overlay}`}></div>
+
+  <div class="glass fixed top-4 right-4 z-40 flex rounded-full p-1 text-xs font-semibold">
+    {langs.map((l) => <button data-set={l} class="rounded-full px-3 py-1.5 transition aria-pressed:bg-accent aria-pressed:text-on-accent">{l.toUpperCase()}</button>)}
+  </div>
+
+  {langs.map((lang) => {
+    const c = t[lang];
+    const nav = kinds.map(([k, n]) => [k, c.nav[(n === 'services' ? 'services' : n === 'prices' ? 'prices' : n === 'about' ? 'about' : n === 'gallery' ? 'gallery' : 'contact') as keyof typeof c.nav]] as const);
+    return (
+    <div data-l={lang} class="wrap">
+      {v === 'glass' && (<div class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-4 px-5 py-16">
+        <div class="intro glass w-full rounded-[2.5rem] p-10 text-center shadow-2xl shadow-black/10 md:p-14">
+          <img src="/img/tomas.jpg" alt="" class="mx-auto h-24 w-24 rounded-full object-cover object-top" />
+          <h1 class="display mt-6 text-5xl font-semibold md:text-6xl">Tomáš Kubiena</h1>
+          <p class="label mt-3 text-accent">{c.eyebrow}</p><p class="mx-auto mt-6 max-w-md text-soft">{c.lead}</p>
+          <nav class="mt-9 flex flex-wrap justify-center gap-2">{nav.map(([k, l]) => <a href={`#${k}-${lang}`} class="rounded-full border border-line bg-surface/80 px-6 py-2.5 text-sm font-medium transition hover:bg-accent hover:text-on-accent">{l}</a>)}</nav></div>
+        {kinds.map(([k]) => <article id={`${k}-${lang}`} class={`panel glass rounded-[2.5rem] p-8 md:p-12 ${panelPos}`}><PanelBody kind={k} lang={lang} /><a href="#" class="mt-8 inline-block text-sm text-accent">← {lang === 'cs' ? 'Zpět' : 'Back'}</a></article>)}
+      </div>)}
+
+      {v === 'dusk' && (<div class="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-5 py-16 text-text">
+        <div class="intro grid items-end gap-10 md:grid-cols-[1.2fr_1fr]">
+          <div><p class="label text-accent">{c.eyebrow}</p><h1 class="display mt-4 text-6xl leading-[.95] font-light md:text-8xl">{c.h1a}<br /><em class="text-accent">{c.h1b}</em></h1><p class="mt-6 max-w-lg text-lg text-soft">{c.lead}</p></div>
+          <nav class="glass rounded-3xl p-2">{nav.map(([k, l], i) => <a href={`#${k}-${lang}`} class="group flex items-center justify-between rounded-2xl px-5 py-4 transition hover:bg-accent-soft"><span class="display text-xl">{l}</span><span class="text-accent transition group-hover:translate-x-1">→</span></a>)}</nav>
+        </div>
+        {kinds.map(([k]) => <article id={`${k}-${lang}`} class={`panel glass mx-auto rounded-[2rem] p-8 text-text md:p-12 ${panelPos} max-w-3xl`}><PanelBody kind={k} lang={lang} /><a href="#" class="mt-8 inline-block text-sm text-accent">← {lang === 'cs' ? 'Zpět' : 'Back'}</a></article>)}
+      </div>)}
+
+      {v === 'rail' && (<div class="grid min-h-screen md:grid-cols-[19rem_1fr]">
+        <aside class="glass flex flex-col justify-between border-y-0 border-l-0 p-7 md:sticky md:top-0 md:h-screen">
+          <div><a href="#" class="display text-2xl font-semibold">Tomáš Kubiena</a><p class="label mt-2 text-accent">{c.eyebrow}</p>
+            <nav class="mt-10 flex flex-col gap-1">{nav.map(([k, l]) => <a href={`#${k}-${lang}`} class="rounded-xl px-4 py-3 font-medium transition hover:bg-accent-soft">{l}</a>)}</nav></div>
+          <a href={`tel:${contact.phoneHref}`} class="rounded-2xl bg-accent px-5 py-4 text-center font-semibold text-on-accent">{contact.phone}</a>
+        </aside>
+        <div class="flex items-end p-5 md:items-center md:p-12">
+          <div class="intro max-w-xl"><div class="glass rounded-[2rem] p-8 md:p-10"><h1 class="display text-5xl leading-[1.02] font-semibold md:text-6xl">{c.h1a} <span class="text-accent">{c.h1b}</span></h1><p class="mt-5 text-lg text-soft">{c.lead}</p></div></div>
+          {kinds.map(([k]) => <article id={`${k}-${lang}`} class={`panel glass rounded-[2rem] p-8 md:p-10 ${panelPos} max-w-2xl`}><PanelBody kind={k} lang={lang} /></article>)}
+        </div>
+      </div>)}
+
+      {isDock && (<div class="relative flex min-h-screen items-end px-6 pb-36 text-white md:px-14">
+        <div class="intro max-w-3xl"><p class="label text-[#f6e3cf] [text-shadow:0_1px_8px_rgb(0_0_0/.5)]">{c.eyebrow}</p><h1 class="display mt-4 text-5xl leading-[.98] font-light md:text-8xl">{c.h1a}<br /><em>{c.h1b}</em></h1><p class="mt-6 max-w-xl text-lg text-white/85">{c.lead}</p></div>
+        {kinds.map(([k]) => <article id={`${k}-${lang}`} class={`panel glass rounded-[2rem] p-7 text-text md:p-10 ${panelPos}`}><PanelBody kind={k} lang={lang} /><a href="#" class="mt-8 inline-block text-sm text-accent">← {lang === 'cs' ? 'Zpět' : 'Back'}</a></article>)}
+        <nav class="glass fixed bottom-4 left-1/2 z-30 flex w-[calc(100vw-1.5rem)] max-w-max -translate-x-1/2 justify-between overflow-x-auto [scrollbar-width:none] gap-0.5 rounded-full p-1 shadow-xl shadow-black/20 md:bottom-6 md:w-auto md:gap-1 md:p-1.5">
+          {nav.map(([k, l]) => <a href={`#${k}-${lang}`} class="rounded-full px-2 py-2.5 text-[.74rem] font-medium min-[400px]:px-2.5 min-[400px]:text-[.8rem] whitespace-nowrap text-text transition hover:bg-accent hover:text-on-accent md:px-4 md:text-sm">{l}</a>)}
+          <a href={`tel:${contact.phoneHref}`} class="rounded-full bg-accent px-3 py-2.5 text-[.8rem] font-semibold shrink-0 whitespace-nowrap text-on-accent md:px-4 md:text-sm"><span class="md:hidden" aria-hidden="true">☎</span><span class="sr-only md:not-sr-only">{c.call}</span></a></nav>
+      </div>)}
+    </div>);
+  })}
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-set]');
+      function paint() { var l = document.documentElement.lang; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); }); }
+      btns.forEach(function (b) { b.addEventListener('click', function () {
+        var l = b.dataset.set; document.documentElement.lang = l; try { localStorage.setItem('lang', l); } catch (e) {}
+        if (location.hash) location.hash = location.hash.replace(/-(cs|en)$/, '-' + l);
+        paint(); }); });
+      window.addEventListener('hashchange', function () { var h = location.hash; if (h && !h.endsWith('-' + document.documentElement.lang)) location.hash = h.replace(/-(cs|en)$/, '-' + document.documentElement.lang); });
+      paint();
+    })();
+  </script>
+</body></html>

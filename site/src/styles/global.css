@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+/* Palette drawn from the studio itself: sage wallpaper, warm wood, cream linens. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  /* Sand (light) / Dusk (dark): warm tan & brown, picked to match the studio's wood and linens. */
+  --color-bg: light-dark(#f4ead9, #2a1d1a);
+  --color-surface: light-dark(#fbf5ea, #3a2a22);
+  --color-muted: light-dark(#ecdfc9, #3a2a22);
+  --color-line: light-dark(#dccbb2, #5c4538);
+  --color-text: light-dark(#3a2a20, #f6ece0);
+  --color-soft: light-dark(#7a6555, #d2bfac);
+  --color-accent: light-dark(#8a5a3b, #e8be82);
+  --color-accent-hover: light-dark(#6e4529, #f3d19f);
+  --color-accent-soft: light-dark(#ecd9c0, #4b3727);
+  --color-on-accent: light-dark(#fff8ee, #2a1d1a);
+  --color-sand: light-dark(#ece3d0, #2b2820);
+}
+:root { color-scheme: light dark; scroll-behavior: smooth; }
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+section[id] { scroll-margin-top: 5rem; }
+.display { font-family: var(--font-display); font-variation-settings: 'SOFT' 100, 'WONK' 0; letter-spacing: -0.02em; }
+@media (prefers-reduced-motion: no-preference) {
+  main section:first-child .glass { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+}
+
+/* Frosted panel over photography (cue from the personal-site hub). */
+.glass { background: color-mix(in srgb, var(--color-bg) 78%, transparent); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.label { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+
+/* Sheets (popup panels), opened with :target so they work without JavaScript. */
+.sheet { display: none; }
+.sheet:target { display: flex; }
+.sheet:target .panel { animation: pop .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-accent) 50%, transparent) transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.1rem, #000 calc(100% - 1.6rem), transparent 100%);
+  overscroll-behavior: contain;
+}
+.panel-scroll::-webkit-scrollbar { width: 6px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 1.5rem; }
+.panel-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-accent) 45%, transparent); border-radius: 999px; }
+.panel-scroll::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }

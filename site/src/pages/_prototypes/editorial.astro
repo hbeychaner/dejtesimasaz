@@ -1,0 +1,43 @@
+---
+import Head from '../../components/Head.astro';
+import { t, services, prices, contact } from '../../data/content';
+const c = t.cs; const fmt = (n:number)=>n.toLocaleString('cs-CZ').replace(/\u00a0/g,' ');
+---
+<html lang="cs"><head><Head /></head>
+<body style="--color-bg:#f3ece2;--color-surface:#faf6ef;--color-muted:#eadfce;--color-line:#d8c9b3;--color-text:#2b1f1a;--color-soft:#6e5d52;--color-accent:#b4562f;--color-accent-hover:#8f4222;--color-accent-soft:#f0d9cb;--color-on-accent:#fff">
+<header class="mx-auto flex max-w-7xl items-baseline justify-between px-6 py-6">
+  <a href="#" class="display text-2xl italic">Dejte si masáž</a>
+  <nav class="flex gap-6 text-sm"><a href="#sluzby">Masáže</a><a href="#cenik">Ceník</a><a href="#kontakt" class="text-accent">Kontakt ↗</a></nav>
+</header>
+<main>
+<section class="mx-auto max-w-7xl px-6 pt-10 pb-16">
+  <p class="label text-accent">Praha 6 · Břevnov · od 2012</p>
+  <h1 class="display mt-6 text-[clamp(3.5rem,11vw,10rem)] leading-[.92] font-light">Dejte si <em class="text-accent">masáž.</em></h1>
+  <div class="mt-12 grid gap-8 md:grid-cols-[1fr_1.4fr]">
+    <div class="self-end"><p class="max-w-sm text-lg leading-relaxed text-soft">{c.lead}</p>
+      <a href={`tel:${contact.phoneHref}`} class="mt-8 inline-block border-b-2 border-accent pb-1 display text-3xl">{contact.phone}</a></div>
+    <img src="/img/dsc01458.jpg" alt="" class="aspect-[16/10] w-full rounded-t-[12rem] object-cover" />
+  </div>
+</section>
+<section class="border-y border-line py-5"><div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 display text-2xl italic text-soft"><span>Švédská</span><span>Thajská</span><span>Havajská</span><span>Lávové kameny</span><span>Baňkování</span><span>Breuss</span></div></section>
+<section class="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-2">
+  <img src="/img/tomas.jpg" alt="" class="aspect-[4/5] w-full object-cover" />
+  <div class="self-center"><p class="label text-accent">O mně</p><h2 class="display mt-4 text-5xl font-light">{c.aboutH}</h2>
+  <div class="mt-6 space-y-4 text-lg text-soft">{c.aboutP.map(p=><p>{p}</p>)}</div></div>
+</section>
+<section id="sluzby" class="mx-auto max-w-7xl px-6 pb-24">
+  <p class="label text-accent">Masáže</p><h2 class="display mt-4 text-5xl font-light">{c.servicesH}</h2>
+  <ol class="mt-10 border-t border-line">{services.map((s,i)=>(
+    <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[4rem_1fr_1.6fr]"><span class="display text-accent italic">{String(i+1).padStart(2,'0')}</span><h3 class="display text-2xl">{s.name.cs}</h3><p class="text-soft">{s.text.cs}</p></li>))}</ol>
+</section>
+<section id="cenik" class="bg-muted py-24"><div class="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_1.5fr]">
+  <div><p class="label text-accent">Ceník</p><h2 class="display mt-4 text-5xl font-light">Jasné ceny.<br /><em>Žádné překvapení.</em></h2><p class="mt-6 text-soft">{c.gift}</p></div>
+  <ul>{prices.map(([n,,m,p])=>(<li class="flex items-baseline gap-3 border-b border-line py-3"><span class="display text-lg">{n}</span><span class="flex-1 border-b border-dotted border-line"></span><span class="text-sm text-soft">{m} min</span><span class="display w-24 text-right text-lg">{fmt(p)} Kč</span></li>))}</ul>
+</div></section>
+<section class="grid grid-cols-3">{['dsc01411','dsc01424','dsc01396'].map(g=><img src={`/img/${g}.jpg`} alt="" class="aspect-[3/4] w-full object-cover" />)}</section>
+<section id="kontakt" class="mx-auto max-w-7xl px-6 py-24 text-center">
+  <p class="label text-accent">Objednejte se</p>
+  <a href={`tel:${contact.phoneHref}`} class="display mt-6 block text-[clamp(2.5rem,8vw,7rem)] font-light hover:text-accent">{contact.phone}</a>
+  <p class="mt-6 text-soft">{contact.email} · {contact.street}, {contact.city}</p>
+</section>
+</main></body></html>

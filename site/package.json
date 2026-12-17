@@ -1,0 +1,22 @@
+{
+  "name": "dejtesimasaz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "mirror": "node scripts/mirror-staging.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.1.0",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@tailwindcss/vite": "^4.1.12",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.1.12"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
