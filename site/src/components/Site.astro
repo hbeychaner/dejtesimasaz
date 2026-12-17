@@ -5,7 +5,7 @@ import { t, contact, prices, heroVideo, type Lang } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
 const c = t[lang];
 const here = lang === 'cs' ? '/' : '/en/';
-const origin = (Astro.site ?? new URL('https://www.dejtesimasaz.cz')).origin;
+const origin = (Astro.site ?? new URL('https://dejtesimasaz.cz')).origin;
 const kinds = ['services', 'prices', 'about', 'gallery', 'contact'] as const;
 const nav = kinds.map((k) => [k, c.nav[k]] as const);
 const closeLabel = lang === 'cs' ? 'Zavřít' : 'Close';
