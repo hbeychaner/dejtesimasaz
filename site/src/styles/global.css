@@ -32,6 +32,13 @@ section[id] { scroll-margin-top: 5rem; }
 .glass { background: color-mix(in srgb, var(--color-bg) 78%, transparent); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
 .label { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
 
+/* Bottom bar: translucent tan so the photo shows through, with enough body to keep the text readable. */
+.dock {
+  background: light-dark(rgb(234 212 178 / .62), rgb(52 36 28 / .62));
+  backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid light-dark(rgb(255 248 236 / .5), rgb(255 255 255 / .14));
+}
+
 /* Sheets (popup panels), opened with :target so they work without JavaScript. */
 .sheet { display: none; }
 .sheet:target { display: flex; }

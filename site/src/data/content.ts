@@ -77,22 +77,13 @@ export const serviceGroups: string[][] = [
   ['masaz-chodidel'], ['thajska-olejova'], ['lavove-kameny'], ['havajska'], ['tehotenska'], [],
 ];
 
-// Hero photo options for the home page. Preview any of them with ?hero=<id> (e.g. /?hero=01707).
-// `pos` is the crop focus (object-position), `side` is where the headline sits so it stays off the face.
-export const heroOptions: Record<string, { file: string; pos: string; side: 'left' | 'right' }> = {
-  '01424': { file: 'img/dsc01424.jpg', pos: '50% 50%', side: 'left' },
-  '01707': { file: 'img/hero/dsc01707.jpg', pos: '72% 30%', side: 'left' },
-  '01796': { file: 'img/hero/dsc01796.jpg', pos: '50% 25%', side: 'left' },
-  '01819': { file: 'img/hero/dsc01819.jpg', pos: '14% 35%', side: 'right' },
-};
-
 export const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'dsc01409'];
 
 export const t = {
   cs: {
     htmlLang: 'cs', title: 'Masáže Praha 6 – Tomáš Kubiena | Dejte si masáž',
     desc: 'Certifikovaný masér Tomáš Kubiena na Praze 6 – Břevnově, přes dvanáct let praxe. Švédská, thajská a havajská masáž, baňkování, lávové kameny a další. Dárkové poukazy.',
-    nav: { about: 'O mně', services: 'Masáže a ceník', gallery: 'Masérna', contact: 'Kontakt' }, book: 'Objednat se', bookNav: 'Objednat', call: 'Zavolat', bookHint: 'Klepněte na délku masáže a rovnou se objednáte.', onRequest: 'Cena na dotaz, zavolejte prosím.', enlarge: 'Zvětšit fotografii', prev: 'Předchozí', next: 'Další', zoom: 'Přiblížit',
+    nav: { about: 'O mně', services: 'Masáže a ceník', servicesShort: 'Masáže', gallery: 'Masérna', contact: 'Kontakt' }, book: 'Objednat se', bookNav: 'Objednat', call: 'Zavolat', bookHint: 'Klepněte na délku masáže a rovnou se objednáte.', onRequest: 'Cena na dotaz, zavolejte prosím.', enlarge: 'Zvětšit fotografii', prev: 'Předchozí', next: 'Další', zoom: 'Přiblížit',
     eyebrow: 'Masérna na Praze 6 – Břevnov', h1a: 'Dejte si masáž.', h1b: 'Dopřejte si hodinku klidu.',
     lead: 'Jmenuji se Tomáš Kubiena a na Praze 6 masíruji už přes dvanáct let. Bolí vás záda, jste ve stresu, nebo máte ztuhlé svaly? Zavolejte mi a najdeme termín, který vám bude vyhovovat.',
     aboutH: 'Masáž není jen lehátko, olej a pár tahů', aboutP: [
@@ -111,7 +102,7 @@ export const t = {
   en: {
     htmlLang: 'en', title: 'Massage in Prague 6 – Tomáš Kubiena | Dejte si masáž',
     desc: 'Certified massage therapist Tomáš Kubiena in Prague 6 (Břevnov), with over twelve years’ experience. Swedish, Thai and Hawaiian massage, cupping, hot stones and more. Gift vouchers available.',
-    nav: { about: 'About', services: 'Massages & prices', gallery: 'Studio', contact: 'Contact' }, book: 'Book now', bookNav: 'Book', call: 'Call', bookHint: 'Tap a length to book that massage.', onRequest: 'Price on request, please call.', enlarge: 'Enlarge photo', prev: 'Previous', next: 'Next', zoom: 'Zoom',
+    nav: { about: 'About', services: 'Massages & prices', servicesShort: 'Massages', gallery: 'Studio', contact: 'Contact' }, book: 'Book now', bookNav: 'Book', call: 'Call', bookHint: 'Tap a length to book that massage.', onRequest: 'Price on request, please call.', enlarge: 'Enlarge photo', prev: 'Previous', next: 'Next', zoom: 'Zoom',
     eyebrow: 'Massage studio · Prague 6, Břevnov', h1a: 'Time for a massage.', h1b: 'Take an hour of calm.',
     lead: 'I’m Tomáš Kubiena, and I’ve been working as a massage therapist in Prague 6 for over twelve years. Sore back, stress or tight muscles? Give me a call and we’ll find a time that works for you.',
     aboutH: 'More than a table and a bottle of oil', aboutP: [
