@@ -1,10 +1,10 @@
 ---
 import { t, services, serviceGroups, gallery, contact, type Lang } from '../data/content';
-import booking from '../data/booking.json';
+import treatments from '../data/treatments.json';
 const { kind, lang } = Astro.props as { kind: string; lang: Lang };
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const c = t[lang]; const fmt = (n: number) => n.toLocaleString(lang === 'cs' ? 'cs-CZ' : 'en-GB').replace(/\u00a0/g, ' ');
-const group = Object.fromEntries(booking.groups.map((g) => [g.slug, g]));
+const group = Object.fromEntries(treatments.groups.map((g) => [g.slug, g]));
 ---
 {kind === 'services' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{c.servicesH}</h2><p class="mt-2 text-soft">{c.servicesP}</p>

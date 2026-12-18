@@ -2,10 +2,11 @@
 // - GET  /api/slots?group=svedska&duration=60  -> available start times (ISO strings)
 // - POST /api/book                              -> verifies Turnstile, creates a pending booking
 // The Cal.com API key lives only here (secret CAL_API_KEY), never in the website.
-import booking from '../../site/src/data/booking.json';
+import treatments from '../../site/src/data/treatments.json'; // slugs, lengths, prices (single source of truth)
+import booking from '../../site/src/data/booking.json'; // Cal.com event type ids
 
 const TZ = 'Europe/Prague';
-const groups = Object.fromEntries(booking.groups.map((g) => [g.slug, g]));
+const groups = Object.fromEntries(treatments.groups.map((g) => [g.slug, { ...g, id: booking.ids[g.slug] }]));
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });

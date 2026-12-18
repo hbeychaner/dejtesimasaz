@@ -1,3 +1,4 @@
+import treatments from './treatments.json';
 export type Lang = 'cs' | 'en';
 type L = Record<Lang, string>;
 
@@ -13,22 +14,10 @@ export const contact = {
 };
 
 // Prices: [CS name, EN name, minutes, CZK]
-export const prices: [string, string, number, number][] = [
-  ['Švédská masáž – záda a šíje', 'Swedish massage – back & neck', 30, 600],
-  ['Švédská masáž – částečná', 'Swedish massage – partial', 60, 1200],
-  ['Švédská masáž – celková', 'Swedish massage – full body', 90, 1700],
-  ['Švédská sportovní masáž', 'Swedish sports massage', 120, 2200],
-  ['Thajská olejová masáž', 'Thai oil massage', 90, 1700],
-  ['Baňkování', 'Cupping', 60, 1200],
-  ['Havajská masáž – celková', 'Hawaiian massage – full body', 60, 1200],
-  ['Masáž chodidel – nohy', 'Foot massage – feet', 30, 600],
-  ['Masáž chodidel – nohy a šíje', 'Foot massage – feet & neck', 60, 1200],
-  ['Antistresová masáž', 'Anti-stress massage', 30, 600],
-  ['Antistresová masáž', 'Anti-stress massage', 60, 1200],
-  ['Lávové kameny – celková', 'Hot lava stones – full body', 60, 1400],
-  ['Lávové kameny – záda a šíje', 'Hot lava stones – back & neck', 30, 700],
-  ['Těhotenská masáž', 'Pregnancy massage', 60, 1200],
-];
+// Derived from treatments.json (the one place prices are edited). Used for the structured data in <head>.
+export const prices: [string, string, number, number][] = treatments.groups.flatMap((g) =>
+  g.options.map((o): [string, string, number, number] => [
+    o.cs ? `${g.cs} – ${o.cs}` : g.cs, o.en ? `${g.en} – ${o.en}` : g.en, o.min, o.price]));
 
 export const services: { icon: string; name: L; text: L }[] = [
   { icon: 'M3 12c3-6 6-6 9 0s6 6 9 0',
@@ -54,7 +43,7 @@ export const services: { icon: string; name: L; text: L }[] = [
   { icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 20c1-4 4-6 7-6s6 2 7 6',
     name: { cs: 'Antistresová masáž', en: 'Anti-stress massage' },
     text: { cs: 'Uvolňuje stres, který se nejvíc usazuje v trapézech a ramenou, proto se věnuji hlavě, krku, ramenům, dekoltu a obličeji. Pomáhá při migrénách a bolestech krční páteře a uvolňuje napětí v obličejových svalech, což prospívá i pleti. Používám kvalitní masážní a esenciální oleje s aromaterapeutickým účinkem. Skvěle funguje v kombinaci s masáží zad nebo chodidel jako hodinová terapie, anebo samostatně na 30 či 45 minut.',
-            en: 'Eases the stress that settles mostly in the trapezius muscles and shoulders, so I focus on the head, neck, shoulders, décolleté and face. It helps with migraines and neck pain and relaxes the facial muscles, which is good for your skin too. I use high-quality massage and essential oils for their aromatherapy effect. It works beautifully combined with a back or foot massage as a one-hour treatment, or on its own for 30 or 45 minutes.' } },
+            en: 'Eases the stress that settles mostly in the trapezius muscles and shoulders, so I focus on the head, neck, shoulders, décolleté and face. It helps with migraines and neck pain and relaxes the facial muscles, which is good for your skin too. I use high-quality massage and essential oils for their aromatherapy effect. It works beautifully combined with a back or foot massage as a one-hour treatment, or on its own for 30 or 60 minutes.' } },
   { icon: 'M5 20c0-8 4-14 14-16-1 10-6 15-14 16z',
     name: { cs: 'Reflexní a thajská masáž chodidel', en: 'Reflexology & Thai foot massage' },
     text: { cs: 'Ideální pro unavené nohy po celém dni na nohou. Odstraní tíhu a únavu, což ocení hlavně ti, kdo v práci hodně stojí nebo chodí. Tlačím na akupresurní body na ploskách a nártech, protože každý orgán má na chodidle svůj reflexní bod. Terapii spojuji s masáží lýtek a protažením a uvolněním prstů.',
@@ -87,6 +76,15 @@ export const serviceGroups: string[][] = [
   ['svedska', 'svedska-sportovni'], ['bankovani'], [], [], [], ['antistresova'],
   ['masaz-chodidel'], ['thajska-olejova'], ['lavove-kameny'], ['havajska'], ['tehotenska'], [],
 ];
+
+// Hero photo options for the home page. Preview any of them with ?hero=<id> (e.g. /?hero=01707).
+// `pos` is the crop focus (object-position), `side` is where the headline sits so it stays off the face.
+export const heroOptions: Record<string, { file: string; pos: string; side: 'left' | 'right' }> = {
+  '01424': { file: 'img/dsc01424.jpg', pos: '50% 50%', side: 'left' },
+  '01707': { file: 'img/hero/dsc01707.jpg', pos: '72% 30%', side: 'left' },
+  '01796': { file: 'img/hero/dsc01796.jpg', pos: '50% 25%', side: 'left' },
+  '01819': { file: 'img/hero/dsc01819.jpg', pos: '14% 35%', side: 'right' },
+};
 
 export const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'dsc01409'];
 

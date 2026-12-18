@@ -1,5 +1,6 @@
 ---
 import booking from '../data/booking.json';
+import treatments from '../data/treatments.json';
 import { bookText, contact, type Lang } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
 const b = bookText[lang];
@@ -31,7 +32,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
         <label class={lab}>{b.treatment}
           <select id="bk-g" required class={field + ' normal-case tracking-normal font-normal'}>
             <option value="">{b.pick}</option>
-            {booking.groups.map((g) => <option value={g.slug}>{g[lang]}</option>)}
+            {treatments.groups.map((g) => <option value={g.slug}>{g[lang]}</option>)}
           </select>
         </label>
         <label class={lab}>{b.length}
@@ -74,7 +75,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
 )}
 
 <script>
-  import booking from '../data/booking.json';
+  import treatments from '../data/treatments.json';
   const root = document.getElementById('bk');
   if (root) {
     const API = root.dataset.api!, KEY = root.dataset.sitekey!, lang = root.dataset.bklang as 'cs' | 'en';
@@ -111,7 +112,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
     addEventListener('hashchange', onHash); onHash();
 
     g.addEventListener('change', () => {
-      const grp = booking.groups.find((x) => x.slug === g.value);
+      const grp = treatments.groups.find((x) => x.slug === g.value);
       d.innerHTML = '';
       if (!grp) { d.disabled = true; d.innerHTML = `<option value="">${T.pick}</option>`; reset(); return; }
       d.disabled = false;
