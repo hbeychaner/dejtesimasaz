@@ -105,7 +105,7 @@ Do this at a quiet hour (e.g. early morning), with the old site left intact unti
 
 ## Gift vouchers and payments (built, waiting for accounts)
 
-**Decisions:** GoPay for payment, fixed amounts (listed in `site/src/data/vouchers.json`), emailed PDF, 3 months validity (as in the existing terms; consider longer, ask the accountant).
+**Decisions:** GoPay for payment, fixed amounts (listed in `site/src/data/vouchers.json`), emailed PDF, 12 months validity (decided; confirm the legal terms with the accountant).
 
 **How it works:** buyer fills the form on the site (CAPTCHA) -> our API (`worker/`) creates a GoPay payment -> buyer pays at GoPay -> GoPay notifies the API, which asks GoPay for the payment state (never trusts the browser) -> unique code `DSM-XXXX-XXXX` is stored in the Cloudflare D1 database -> PDF voucher is built and emailed to the buyer, with a copy to Tomáš. Each payment issues exactly one voucher, even if GoPay notifies twice. Tomáš redeems at `/admin/` (phone-friendly, access code in `.env` as `ADMIN_TOKEN`): search by code or name, tick off an amount; partial use is supported.
 
@@ -118,7 +118,7 @@ Do this at a quiet hour (e.g. early morning), with the old site left intact unti
 4. Add `PUBLIC_VOUCHERS: "1"` to the build step env in `.github/workflows/pages.yml` so the "Buy a voucher online" button appears. Test a purchase with GoPay's test cards.
 5. **Go live:** Tomáš opens a GoPay merchant account (IČO, bank account, identity checks), then put his production credentials in the secrets and set `GOPAY_BASE = "https://gate.gopay.cz/api"`.
 
-**Open questions for Tomáš / the accountant:** is he a VAT payer (single-purpose vs multi-purpose voucher rules)? Validity period (3 months may be challenged). Terms and conditions for online sale (14-day withdrawal right for distance contracts, complaints). Does he want to accept payments for booking deposits too (same gateway)?
+**Open questions for Tomáš / the accountant:** is he a VAT payer (single-purpose vs multi-purpose voucher rules)? Terms and conditions for online sale (14-day withdrawal right for distance contracts, complaints). Does he want to accept payments for booking deposits too (same gateway)?
 
 **Admin address:** `https://<site>/admin/` (not indexed, protected by the access code). Rotate the code with `npx wrangler secret put ADMIN_TOKEN` and update `.env`.
 

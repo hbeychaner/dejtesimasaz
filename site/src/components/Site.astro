@@ -35,8 +35,8 @@ const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{
   <link rel="canonical" href={origin + here} />
   <link rel="alternate" hreflang="cs" href={origin + '/'} /><link rel="alternate" hreflang="en" href={origin + '/en/'} /><link rel="alternate" hreflang="x-default" href={origin + '/'} />
   <meta property="og:type" content="website" /><meta property="og:title" content={c.title} /><meta property="og:description" content={c.desc} />
-  <meta property="og:image" content={`${origin}/img/${bg}.jpg`} /><meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_GB'} />
-  <link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" />
+  <meta property="og:image" content={`${origin}/img/og.jpg`} /><meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_GB'} />
+  <link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /><link rel="apple-touch-icon" href={B + '/apple-touch-icon.png'} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline define:vars={{ BASE: B }}>
     // First visit to the Czech home page: send visitors whose browser isn't Czech/Slovak (or who picked English before) to /en/.
@@ -61,6 +61,12 @@ const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{
     : <img src={`${B}/img/${bg}.jpg`} alt="" fetchpriority="high" style={`object-position:${heroPos}`} class="fixed inset-0 -z-10 h-full w-full object-cover" />}
   <div class="fixed inset-0 -z-10 bg-gradient-to-t from-[#2b1a10]/80 via-[#4a3020]/20 to-[#2b1a10]/30"></div>
   <div class="fixed inset-0 -z-10 bg-gradient-to-l from-[#2b1a10]/45 via-[#2b1a10]/15 to-transparent"></div>
+
+  <a href={B + (lang === 'cs' ? '/' : '/en/')} class="fixed top-4 left-4 z-40 flex items-center gap-3 text-white [text-shadow:0_1px_10px_rgb(0_0_0/.45)]" aria-label="Tomáš Kubiena – Massage">
+    <img src={B + '/img/logo-mark.svg'} alt="" class="h-11 w-auto drop-shadow-[0_1px_6px_rgb(0_0_0/.35)] md:h-14" />
+    <span class="h-10 w-px bg-[#e0b98c]/70 md:h-12"></span>
+    <span class="flex flex-col leading-none"><span class="display text-[.8rem] font-medium tracking-[.28em] md:text-base">TOMÁŠ KUBIENA</span><span class="mt-1.5 flex items-center gap-2 text-[.62rem] tracking-[.3em] text-[#e8c79c] md:text-xs"><i class="h-px w-5 bg-[#e8c79c]/70"></i>{lang === 'cs' ? 'MASÁŽE' : 'MASSAGE'}<i class="h-px w-5 bg-[#e8c79c]/70"></i></span></span>
+  </a>
 
   <div class="glass fixed top-4 right-4 z-40 flex rounded-full p-1 text-xs font-semibold" role="group" aria-label="Language">
     <a href={B + '/'} hreflang="cs" data-lang="cs" aria-current={lang === 'cs' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">CS</a>

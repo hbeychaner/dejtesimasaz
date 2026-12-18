@@ -1,5 +1,5 @@
 {
   "_comment": "Gift voucher settings. amounts are in CZK. If you change validityMonths, also update the voucher terms text (t.cs.gift / t.en.gift) in content.ts.",
   "amounts": [600, 1200, 1700, 2200],
-  "validityMonths": 3
+  "validityMonths": 12
 }
