@@ -1,0 +1,86 @@
+---
+import vouchers from '../data/vouchers.json';
+import { voucherText, t, contact, type Lang } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const v = voucherText[lang], c = t[lang];
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const api = import.meta.env.PUBLIC_BOOKING_API ?? '', siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+const live = Boolean(api && siteKey);
+const money = (n: number) => n.toLocaleString(lang === 'cs' ? 'cs-CZ' : 'en-GB').replace(/\u00a0/g, ' ') + (lang === 'cs' ? ' Kč' : ' CZK');
+const field = 'mt-1 w-full rounded-xl border border-line bg-surface/70 px-3.5 py-2.5 text-[.95rem] text-text outline-none transition placeholder:text-soft/60 focus:border-accent focus:ring-2 focus:ring-accent/30 normal-case tracking-normal font-normal';
+const lab = 'label block text-soft';
+const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
+---
+<h2 class="display text-3xl font-semibold md:text-4xl">{v.h}</h2>
+<p class="mt-2 text-soft">{v.intro}</p>
+
+{!live && (
+  <p class="mt-6 rounded-2xl border border-line bg-surface/60 p-5 text-soft">{v.unavailable} <a href={`tel:${contact.phoneHref}`} class="font-semibold text-accent">{contact.phone}</a></p>
+)}
+
+{live && (
+  <form id="vc-form" class="mt-6 space-y-5" novalidate data-api={api} data-sitekey={siteKey} data-vclang={lang} data-i18n={JSON.stringify(v)} data-base={B}>
+    <fieldset>
+      <legend class={lab}>{v.amount}</legend>
+      <div class="mt-2 flex flex-wrap gap-2" role="radiogroup">
+        {vouchers.amounts.map((a, i) => (
+          <label class="cursor-pointer">
+            <input type="radio" name="vc-amount" value={a} checked={i === 1} class="peer sr-only" />
+            <span class="block rounded-full border border-line bg-surface/70 px-4 py-2 text-sm font-semibold whitespace-nowrap transition hover:bg-accent-soft peer-checked:border-accent peer-checked:bg-accent peer-checked:text-on-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50">{money(a)}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class={lab}>{v.recipient}<input id="vc-recipient" required maxlength="60" class={field} /></label>
+      <label class={lab}>{v.sender}<input id="vc-sender" maxlength="60" autocomplete="name" class={field} /></label>
+    </div>
+    <label class={lab}>{v.message}<textarea id="vc-message" rows="2" maxlength="240" class={field}></textarea></label>
+    <label class={lab}>{v.email}<input id="vc-email" required type="email" maxlength="200" autocomplete="email" class={field} /></label>
+    <details class="rounded-2xl border border-line bg-bg/50 p-4 text-sm text-soft">
+      <summary class="cursor-pointer font-semibold text-text">{v.terms}</summary>
+      <p class="mt-2 leading-relaxed">{c.gift}</p>
+    </details>
+    <label class="flex items-start gap-2.5 text-sm text-soft"><input id="vc-consent" type="checkbox" required class="mt-0.5 h-4 w-4 accent-[var(--color-accent)]" /><span>{v.consent} <a href={privacy} class="text-accent underline underline-offset-4">{v.privacy}</a></span></label>
+    <div id="vc-ts" class="min-h-[65px]"></div>
+    <p id="vc-err" role="alert" class="hidden rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-text"></p>
+    <button id="vc-submit" type="submit" class="w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-hover disabled:opacity-60">{v.pay}</button>
+    <p class="text-center text-xs text-soft">{v.secure}</p>
+  </form>
+)}
+
+<script>
+  import { loadTurnstile, mountTurnstile, turnstileToken, resetTurnstile } from '../scripts/turnstile';
+  const form = document.getElementById('vc-form') as HTMLFormElement | null;
+  if (form) {
+    const API = form.dataset.api!, KEY = form.dataset.sitekey!, lang = form.dataset.vclang!, T = JSON.parse(form.dataset.i18n!), BASE = form.dataset.base!;
+    const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+    const err = $('vc-err'), submit = $<HTMLButtonElement>('vc-submit');
+    let widget: string | undefined;
+    const showErr = (m: string) => { err.textContent = m; err.classList.toggle('hidden', !m); };
+    const onHash = async () => { if (location.hash === '#voucher') { await loadTurnstile(); widget = await mountTurnstile('#vc-ts', KEY, lang, widget); } };
+    addEventListener('hashchange', onHash); onHash();
+    form.addEventListener('input', () => showErr(''));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); showErr('');
+      const val = (id: string) => ($<HTMLInputElement>(id).value || '').trim();
+      const amount = Number((form.querySelector('input[name=vc-amount]:checked') as HTMLInputElement | null)?.value);
+      if (!amount || !val('vc-recipient') || !val('vc-email') || !$<HTMLInputElement>('vc-consent').checked) return showErr(T.errors.invalid);
+      const token = turnstileToken(widget);
+      if (!token) return showErr(T.errors.captcha);
+      submit.disabled = true; const label = submit.textContent; submit.textContent = T.paying;
+      try {
+        const r = await fetch(`${API}/api/voucher/checkout`, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ amount, recipient: val('vc-recipient'), sender: val('vc-sender'), message: val('vc-message'), email: val('vc-email'), lang, consent: true, token,
+            returnUrl: `${location.origin}${BASE}${lang === 'en' ? '/en' : ''}/voucher/thanks/` }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.gwUrl) { location.href = j.gwUrl; return; }
+        showErr(T.errors[j.error] ?? T.errors.generic); resetTurnstile(widget);
+      } catch { showErr(T.errors.generic); }
+      submit.disabled = false; submit.textContent = label;
+    });
+  }
+</script>

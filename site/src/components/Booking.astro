@@ -76,6 +76,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
 
 <script>
   import treatments from '../data/treatments.json';
+  import { loadTurnstile, mountTurnstile, turnstileToken, resetTurnstile } from '../scripts/turnstile';
   const root = document.getElementById('bk');
   if (root) {
     const API = root.dataset.api!, KEY = root.dataset.sitekey!, lang = root.dataset.bklang as 'cs' | 'en';
@@ -88,25 +89,12 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
     const fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone: tz });
     const fmtTime = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: tz });
     const chip = 'rounded-full border border-line bg-surface/70 px-3.5 py-2 text-sm font-medium whitespace-nowrap text-text transition hover:bg-accent-soft aria-checked:border-accent aria-checked:bg-accent aria-checked:text-on-accent';
-    let byDay: Record<string, string[]> = {}, chosen = '', widget: string | undefined, tsLoaded: Promise<void> | undefined, run = 0;
+    let byDay: Record<string, string[]> = {}, chosen = '', widget: string | undefined, run = 0;
 
     const money = (n: number) => n.toLocaleString(locale).replace(/\u00a0/g, ' ') + (lang === 'cs' ? ' Kč' : ' CZK');
     const showErr = (m: string) => { err.textContent = m; err.classList.toggle('hidden', !m); };
 
-    function loadTurnstile() {
-      tsLoaded ??= new Promise((res) => {
-        const s = document.createElement('script');
-        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        s.async = true; s.onload = () => res(); document.head.appendChild(s);
-      });
-      return tsLoaded;
-    }
-    async function mountTurnstile() {
-      await loadTurnstile();
-      const ts = (window as any).turnstile;
-      if (widget === undefined) widget = ts.render('#bk-ts', { sitekey: KEY, language: lang, theme: 'auto' });
-      else ts.reset(widget);
-    }
+    const mountTs = async () => { widget = await mountTurnstile('#bk-ts', KEY, lang, widget); };
     // Load the CAPTCHA script only when the panel is opened.
     const onHash = () => { if (location.hash === '#book') loadTurnstile(); };
     addEventListener('hashchange', onHash); onHash();
@@ -152,7 +140,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
         b.textContent = fmtTime.format(new Date(s));
         b.addEventListener('click', () => {
           times.querySelectorAll('[role=radio]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-          chosen = s; details.hidden = false; showErr(''); mountTurnstile();
+          chosen = s; details.hidden = false; showErr(''); mountTs();
           details.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         });
         times.appendChild(b);
@@ -167,7 +155,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
       e.preventDefault(); showErr('');
       const v = (id: string) => ($<HTMLInputElement>(id).value || '').trim();
       if (!chosen || !v('bk-name') || !v('bk-email') || !v('bk-phone') || !$<HTMLInputElement>('bk-consent').checked) return showErr(T.errors.invalid);
-      const token = (window as any).turnstile?.getResponse(widget);
+      const token = turnstileToken(widget);
       if (!token) return showErr(T.errors.captcha);
       submit.disabled = true; const label = submit.textContent; submit.textContent = T.sending;
       try {
@@ -179,7 +167,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
         if (r.ok && j.ok) { $('bk-form').hidden = true; $('bk-ok').hidden = false; return; }
         showErr(T.errors[j.error] ?? T.errors.generic);
         if (j.error === 'slot_taken') d.dispatchEvent(new Event('change'));
-        else (window as any).turnstile?.reset(widget);
+        else resetTurnstile(widget);
       } catch { showErr(T.errors.generic); }
       finally { submit.disabled = false; submit.textContent = label; }
     });
@@ -192,7 +180,7 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
     });
     $('bk-again').addEventListener('click', () => {
       $('bk-ok').hidden = true; $('bk-form').hidden = false; ($('bk-form') as HTMLFormElement).reset();
-      g.dispatchEvent(new Event('change')); (window as any).turnstile?.reset(widget);
+      g.dispatchEvent(new Event('change')); resetTurnstile(widget);
     });
   }
 </script>

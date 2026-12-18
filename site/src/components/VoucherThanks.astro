@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { voucherText, type Lang } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const v = voucherText[lang], th = v.thanks;
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const api = import.meta.env.PUBLIC_BOOKING_API ?? '';
+const home = B + (lang === 'cs' ? '/' : '/en/');
+---
+<!doctype html>
+<html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+<title>{th.title} – Tomáš Kubiena</title><link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /></head>
+<body class="relative min-h-[100svh]">
+  <img src={B + '/img/dsc01819.jpg'} alt="" class="fixed inset-0 -z-10 h-full w-full object-cover" style="object-position:14% 35%" /><div class="fixed inset-0 -z-10 bg-[#2b1a10]/60 backdrop-blur-sm"></div>
+  <main class="mx-auto flex min-h-[100svh] max-w-xl items-center px-4 py-10">
+    <article class="glass w-full rounded-[2rem] p-8 text-center md:p-12" id="vt" data-api={api} data-i18n={JSON.stringify(th)} data-home={home}>
+      <h1 class="display text-3xl font-semibold md:text-4xl">{th.title}</h1>
+      <p id="vt-msg" class="mt-4 text-lg text-soft" aria-live="polite">{th.waiting}</p>
+      <p id="vt-sub" class="mt-2 hidden text-sm text-soft"></p>
+      <p class="mt-8 flex flex-wrap justify-center gap-3 text-sm font-semibold"><a href={home} class="rounded-full bg-accent px-6 py-3 text-on-accent">{th.back}</a></p>
+    </article>
+  </main>
+</body></html>
+<script>
+  const root = document.getElementById('vt')!;
+  const T = JSON.parse(root.dataset.i18n!), API = root.dataset.api!;
+  const msg = document.getElementById('vt-msg')!, sub = document.getElementById('vt-sub')!;
+  const order = new URLSearchParams(location.search).get('order');
+  let tries = 0;
+  async function poll() {
+    if (!order || !API) { msg.textContent = T.lost; return; }
+    try {
+      const j = await (await fetch(`${API}/api/voucher/status?order=${encodeURIComponent(order)}`)).json();
+      if (j.status === 'failed') { msg.textContent = T.failed; return; }
+      if (j.status === 'paid' && j.emailSent) { msg.textContent = `${T.done} ${j.email}`; sub.textContent = T.spam; sub.classList.remove('hidden'); return; }
+      msg.textContent = j.status === 'paid' ? T.sending : T.waiting;
+    } catch { /* keep polling */ }
+    if (++tries < 40) setTimeout(poll, 3000);
+  }
+  poll();
+</script>

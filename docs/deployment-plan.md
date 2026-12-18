@@ -103,6 +103,25 @@ Do this at a quiet hour (e.g. early morning), with the old site left intact unti
 
 **Site integration (after the test):** the "Book / Rezervovat" button opens the Cal.com page, either as a link or as an embed in a new sheet. The link is more robust. Update the privacy page and the cancellation text at the same time.
 
+## Gift vouchers and payments (built, waiting for accounts)
+
+**Decisions:** GoPay for payment, fixed amounts (listed in `site/src/data/vouchers.json`), emailed PDF, 3 months validity (as in the existing terms; consider longer, ask the accountant).
+
+**How it works:** buyer fills the form on the site (CAPTCHA) -> our API (`worker/`) creates a GoPay payment -> buyer pays at GoPay -> GoPay notifies the API, which asks GoPay for the payment state (never trusts the browser) -> unique code `DSM-XXXX-XXXX` is stored in the Cloudflare D1 database -> PDF voucher is built and emailed to the buyer, with a copy to Tomáš. Each payment issues exactly one voucher, even if GoPay notifies twice. Tomáš redeems at `/admin/` (phone-friendly, access code in `.env` as `ADMIN_TOKEN`): search by code or name, tick off an amount; partial use is supported.
+
+**Tested locally** against stand-ins for GoPay and Brevo (`worker/test/`, `site/scripts/voucher-e2e.mjs`). Not yet tested against the real GoPay sandbox or Brevo.
+
+**To switch it on (sandbox first)**
+1. Register at GoPay and open the sandbox: credentials are under *Settings -> E-shops -> Sandbox*. Needs `GoID`, `ClientID`, `ClientSecret`.
+2. In `worker/`: `npx wrangler secret put GOPAY_GOID`, `GOPAY_CLIENT_ID`, `GOPAY_CLIENT_SECRET`. `GOPAY_BASE` in `wrangler.toml` is already the sandbox.
+3. Brevo (the domain is already verified there): create an API key, verify the sender `info@dejtesimasaz.cz`, then `npx wrangler secret put BREVO_API_KEY`.
+4. Add `PUBLIC_VOUCHERS: "1"` to the build step env in `.github/workflows/pages.yml` so the "Buy a voucher online" button appears. Test a purchase with GoPay's test cards.
+5. **Go live:** Tomáš opens a GoPay merchant account (IČO, bank account, identity checks), then put his production credentials in the secrets and set `GOPAY_BASE = "https://gate.gopay.cz/api"`.
+
+**Open questions for Tomáš / the accountant:** is he a VAT payer (single-purpose vs multi-purpose voucher rules)? Validity period (3 months may be challenged). Terms and conditions for online sale (14-day withdrawal right for distance contracts, complaints). Does he want to accept payments for booking deposits too (same gateway)?
+
+**Admin address:** `https://<site>/admin/` (not indexed, protected by the access code). Rotate the code with `npx wrangler secret put ADMIN_TOKEN` and update `.env`.
+
 ## Decisions needed
 
 1. Option 1 (Cloudflare Pages), 2 (upload to current hosting) or 3 (WordPress theme)?

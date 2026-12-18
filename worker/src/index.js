@@ -4,20 +4,10 @@
 // The Cal.com API key lives only here (secret CAL_API_KEY), never in the website.
 import treatments from '../../site/src/data/treatments.json'; // slugs, lengths, prices (single source of truth)
 import booking from '../../site/src/data/booking.json'; // Cal.com event type ids
+import { TZ, json, corsHeaders, clean, EMAIL, verifyTurnstile } from './lib.js';
+import * as vouchers from './vouchers.js';
 
-const TZ = 'Europe/Prague';
 const groups = Object.fromEntries(treatments.groups.map((g) => [g.slug, { ...g, id: booking.ids[g.slug] }]));
-
-const json = (body, status = 200, extra = {}) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
-
-const corsHeaders = (req, env) => {
-  const origin = req.headers.get('Origin');
-  const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim());
-  return origin && allowed.includes(origin)
-    ? { 'access-control-allow-origin': origin, vary: 'Origin', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' }
-    : {};
-};
 
 const cal = async (env, method, path, version, body) => {
   const r = await fetch('https://api.cal.com' + path, {
@@ -48,9 +38,7 @@ async function slots(url, env) {
   return json({ slots: all }, 200, { 'cache-control': 'public, max-age=30' });
 }
 
-const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const PHONE = /^\+?[0-9 ()-]{7,20}$/;
-const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
 async function book(req, env) {
   let b;
@@ -63,14 +51,7 @@ async function book(req, env) {
   const lang = b.lang === 'en' ? 'en' : 'cs';
   if (!p || !name || !EMAIL.test(email) || !PHONE.test(phone) || Number.isNaN(+start) || +start < Date.now()) return json({ error: 'invalid' }, 400);
 
-  // CAPTCHA (Cloudflare Turnstile)
-  const form = new FormData();
-  form.set('secret', env.TURNSTILE_SECRET);
-  form.set('response', clean(b.token, 2048));
-  const ip = req.headers.get('CF-Connecting-IP');
-  if (ip) form.set('remoteip', ip);
-  const v = await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })).json().catch(() => ({}));
-  if (!v.success) return json({ error: 'captcha' }, 403);
+  if (!(await verifyTurnstile(env, b.token, req))) return json({ error: 'captcha' }, 403);
 
   const body = {
     start: start.toISOString(),
@@ -102,6 +83,10 @@ export default {
     try {
       if (req.method === 'GET' && url.pathname === '/api/slots') res = await slots(url, env);
       else if (req.method === 'POST' && url.pathname === '/api/book') res = await book(req, env);
+      else if (req.method === 'POST' && url.pathname === '/api/voucher/checkout') res = await vouchers.checkout(req, env, url);
+      else if (url.pathname === '/api/voucher/notify') res = await vouchers.notify(url, env);
+      else if (req.method === 'GET' && url.pathname === '/api/voucher/status') res = await vouchers.status(url, env);
+      else if (url.pathname.startsWith('/api/admin/')) res = await vouchers.admin(req, env, url);
       else res = json({ error: 'not_found' }, 404);
     } catch (e) {
       console.log('error', String(e));

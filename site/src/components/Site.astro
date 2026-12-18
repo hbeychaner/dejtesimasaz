@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import PanelBody from './PanelBody.astro';
 import Booking from './Booking.astro';
+import Voucher from './Voucher.astro';
 import Lightbox from './Lightbox.astro';
 import { t, contact, prices, heroVideo, type Lang } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
@@ -10,7 +11,7 @@ const c = t[lang];
 const here = lang === 'cs' ? '/' : '/en/';
 const origin = (Astro.site ?? new URL('https://dejtesimasaz.cz')).origin;
 const kinds = ['services', 'about', 'gallery', 'contact'] as const;
-const sheets = [...kinds, 'book'] as const;
+const sheets = [...kinds, 'book', 'voucher'] as const;
 const nav = kinds.map((k) => [k, c.nav[k]] as const);
 const closeLabel = lang === 'cs' ? 'Zavřít' : 'Close';
 const bg = 'dsc01819'; // hero photo (public/img). Crop focus keeps Tomáš in frame on narrow screens.
@@ -75,11 +76,11 @@ const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{
   </main>
 
   {sheets.map((k) => (
-    <div id={k} class="sheet fixed inset-0 z-20 items-center justify-center px-3 pt-16 pb-24 md:pb-28" role="dialog" aria-modal="true" aria-label={k === 'book' ? c.book : c.nav[k]}>
+    <div id={k} class="sheet fixed inset-0 z-20 items-center justify-center px-3 pt-16 pb-24 md:pb-28" role="dialog" aria-modal="true" aria-label={k === 'book' ? c.book : k === 'voucher' ? c.giftH : c.nav[k]}>
       <a href="#" aria-label={closeLabel} tabindex="-1" class="absolute inset-0 cursor-default bg-[#1b0f0b]/45 backdrop-blur-sm"></a>
       <article class="panel glass relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] text-text shadow-2xl shadow-black/30">
         <a href="#" aria-label={closeLabel} title={closeLabel} class="absolute top-3 right-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface/70 text-lg leading-none text-soft transition hover:bg-accent hover:text-on-accent">✕</a>
-        <div class="panel-scroll min-h-0 flex-1 overflow-y-auto px-7 py-8 md:px-11 md:py-10">{k === 'book' ? <Booking lang={lang} /> : <PanelBody kind={k} lang={lang} />}</div>
+        <div class="panel-scroll min-h-0 flex-1 overflow-y-auto px-7 py-8 md:px-11 md:py-10">{k === 'book' ? <Booking lang={lang} /> : k === 'voucher' ? <Voucher lang={lang} /> : <PanelBody kind={k} lang={lang} />}</div>
       </article>
     </div>
   ))}

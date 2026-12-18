@@ -1,0 +1,64 @@
+---
+import '../../styles/global.css';
+const api = import.meta.env.PUBLIC_BOOKING_API ?? '';
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" />
+<title>Poukazy – správa</title><link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /></head>
+<body class="min-h-[100svh] bg-bg px-4 py-8 text-text" id="adm" data-api={api}>
+  <main class="mx-auto max-w-xl">
+    <h1 class="display text-3xl font-semibold">Dárkové poukazy</h1>
+    <p class="mt-1 text-sm text-soft">Vyhledejte poukaz podle kódu nebo jména a odečtěte uplatněnou částku.</p>
+    <form id="login" class="mt-6 space-y-3 rounded-2xl border border-line bg-surface p-4">
+      <label class="label block text-soft">Přístupový kód<input id="token" type="password" autocomplete="current-password" class="mt-1 w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-base normal-case tracking-normal" /></label>
+      <button class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent">Přihlásit</button>
+    </form>
+    <section id="app" hidden>
+      <form id="search" class="mt-6 flex gap-2"><input id="q" placeholder="Kód, jméno nebo e-mail" class="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-base" /><button class="rounded-full bg-accent px-5 text-sm font-semibold text-on-accent">Hledat</button></form>
+      <ul id="list" class="mt-4 space-y-3"></ul>
+      <button id="logout" class="mt-6 text-sm text-soft underline underline-offset-4">Odhlásit</button>
+    </section>
+    <p id="msg" role="status" class="mt-4 text-sm font-medium text-accent"></p>
+  </main>
+</body></html>
+<script>
+  const root = document.getElementById('adm')!, API = root.dataset.api!;
+  const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+  let token = localStorage.getItem('dsm_admin') || '', today = '';
+  const money = (n: number) => n.toLocaleString('cs-CZ').replace(/\u00a0/g, ' ') + ' Kč';
+  const say = (m: string) => { $('msg').textContent = m; };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const call = (path: string, init: RequestInit = {}) => fetch(API + path, { ...init, headers: { ...(init.headers || {}), authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
+
+  async function load() {
+    if (!API) return say('Chybí adresa rezervačního API.');
+    const r = await call('/api/admin/vouchers?q=' + encodeURIComponent($<HTMLInputElement>('q').value.trim()));
+    if (r.status === 401) { localStorage.removeItem('dsm_admin'); $('app').hidden = true; $('login').hidden = false; return say('Nesprávný přístupový kód.'); }
+    if (!r.ok) return say('Nepodařilo se načíst poukazy.');
+    const j = await r.json(); today = j.today; $('login').hidden = true; $('app').hidden = false; say('');
+    $('list').innerHTML = j.vouchers.length ? j.vouchers.map((v: any) => {
+      const expired = v.expires_at < today, done = v.balance <= 0;
+      return `<li class="rounded-2xl border border-line bg-surface p-4" data-code="${v.code}">
+        <div class="flex items-baseline justify-between gap-3"><b class="font-mono text-lg">${v.code}</b><span class="text-sm ${done || expired ? 'text-soft' : 'font-semibold text-accent'}">${done ? 'vyčerpáno' : expired ? 'propadlo' : 'platí'}</span></div>
+        <p class="mt-1 text-sm text-soft">Zbývá <b class="text-text">${money(v.balance)}</b> z ${money(v.amount)} · platnost do ${v.expires_at}</p>
+        <p class="mt-1 text-sm">${esc(v.recipient)}${v.sender ? ' <span class="text-soft">od ' + esc(v.sender) + '</span>' : ''} <span class="text-soft">· ${esc(v.buyer_email)}</span></p>
+        ${v.message ? `<p class="mt-1 text-sm italic text-soft">„${esc(v.message)}“</p>` : ''}
+        ${done ? '' : `<form class="redeem mt-3 flex gap-2"><input type="number" inputmode="numeric" min="1" max="${v.balance}" value="${v.balance}" class="w-28 rounded-xl border border-line bg-bg px-3 py-2 text-base" aria-label="Částka v Kč" /><button class="rounded-full bg-accent px-4 text-sm font-semibold text-on-accent">Uplatnit${expired ? ' (propadlé)' : ''}</button></form>`}
+      </li>`; }).join('') : '<li class="text-soft">Nic nenalezeno.</li>';
+  }
+  $('login').addEventListener('submit', (e) => { e.preventDefault(); token = $<HTMLInputElement>('token').value.trim(); localStorage.setItem('dsm_admin', token); load(); });
+  $('search').addEventListener('submit', (e) => { e.preventDefault(); load(); });
+  $('logout').addEventListener('click', () => { localStorage.removeItem('dsm_admin'); token = ''; $('app').hidden = true; $('login').hidden = false; });
+  $('list').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target as HTMLFormElement; const li = f.closest('li')!, code = li.dataset.code!;
+    const amount = Number((f.querySelector('input') as HTMLInputElement).value);
+    const expired = f.textContent?.includes('propadlé') ?? false;
+    if (expired && !confirm('Poukaz propadl. Opravdu ho uplatnit?')) return;
+    const r = await call('/api/admin/redeem', { method: 'POST', body: JSON.stringify({ code, amount, force: expired }) }); const j = await r.json().catch(() => ({}));
+    const result = r.ok ? `Odečteno ${money(amount)}, zbývá ${money(j.balance)}.` : j.error === 'insufficient' ? `Zbývá jen ${money(j.balance)}.` : 'Uplatnění se nepodařilo.';
+    if (r.ok) await load();
+    say(result);
+  });
+  if (token) load();
+</script>

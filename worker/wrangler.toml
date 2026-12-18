@@ -6,5 +6,25 @@ compatibility_date = "2026-06-01"
 # Comma-separated list of sites allowed to call this API from a browser.
 ALLOWED_ORIGINS = "https://hbeychaner.github.io,https://dejtesimasaz.cz,http://localhost:4331,http://localhost:4321,http://127.0.0.1:4331"
 
-# Secrets (never commit): set with `npx wrangler secret put CAL_API_KEY` and `... TURNSTILE_SECRET`.
+# Public settings for vouchers and email (not secret).
+MAIL_FROM = "info@dejtesimasaz.cz"        # must be a verified sender in Brevo
+MAIL_FROM_NAME = "Dejte si masáž"
+MAIL_COPY_TO = "info@dejtesimasaz.cz"     # Tomáš gets a copy of every voucher sold
+# GOPAY_BASE defaults to production (https://gate.gopay.cz/api). Use https://gw.sandbox.gopay.com/api for testing.
+GOPAY_BASE = "https://gw.sandbox.gopay.com/api"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dejtesimasaz"
+database_id = "ff71d19d-32b7-4da8-bb01-27ac4fbb2ab9"
+migrations_dir = "migrations"
+
+# Fonts for the voucher PDF are bundled as binary data.
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
+fallthrough = true
+
+# Secrets (never commit): CAL_API_KEY, TURNSTILE_SECRET, GOPAY_GOID, GOPAY_CLIENT_ID, GOPAY_CLIENT_SECRET,
+# BREVO_API_KEY, ADMIN_TOKEN: set with `npx wrangler secret put CAL_API_KEY` and `... TURNSTILE_SECRET`.
 # For local dev put them in worker/.dev.vars (gitignored).

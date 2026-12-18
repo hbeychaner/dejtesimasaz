@@ -193,3 +193,39 @@ export const bookText = {
     fallbackLink: 'Book via Cal.com',
   },
 };
+
+// Gift voucher purchase (payment by GoPay) and the page buyers land on afterwards.
+export const voucherText = {
+  cs: {
+    h: 'Dárkový poukaz', buy: 'Koupit poukaz online',
+    intro: 'Darujte hodinku klidu. Po zaplacení vám poukaz přijde e-mailem jako PDF, můžete ho vytisknout nebo přeposlat.',
+    amount: 'Hodnota poukazu', recipient: 'Pro koho je poukaz', sender: 'Od koho (nepovinné)', message: 'Věnování (nepovinné)', email: 'Váš e-mail (sem pošleme poukaz)',
+    terms: 'Podmínky poukazu', consent: 'Souhlasím s podmínkami poukazu a se zpracováním údajů.', privacy: 'Zásady',
+    pay: 'Přejít k platbě', paying: 'Přesměrování na platbu…', secure: 'Platba proběhne zabezpečeně přes GoPay.',
+    unavailable: 'Online prodej poukazů zatím není dostupný. Zavolejte prosím, poukaz rádi připravíme.',
+    errors: {
+      invalid: 'Zkontrolujte prosím vyplněné údaje.', captcha: 'Potvrďte prosím, že nejste robot.',
+      payment: 'Platbu se nepodařilo zahájit. Zkuste to prosím znovu, nebo zavolejte.', unavailable: 'Online prodej poukazů zatím není dostupný. Zavolejte prosím.',
+      generic: 'Něco se nepovedlo. Zkuste to prosím znovu, nebo zavolejte.',
+    },
+    thanks: { title: 'Dárkový poukaz', waiting: 'Čekáme na potvrzení platby…', sending: 'Platba je přijata, poukaz se odesílá…',
+      done: 'Děkujeme! Poukaz jsme poslali na', spam: 'Pokud ho nevidíte, zkontrolujte prosím i složku nevyžádané pošty.', failed: 'Platba nebyla dokončena a nic vám nebylo účtováno.',
+      lost: 'Objednávku se nepodařilo najít.', back: '← Zpět na web', again: 'Zkusit znovu' },
+  },
+  en: {
+    h: 'Gift voucher', buy: 'Buy a voucher online',
+    intro: 'Give someone an hour of calm. Once you’ve paid, the voucher arrives by email as a PDF you can print or forward.',
+    amount: 'Voucher value', recipient: 'Who is it for?', sender: 'From (optional)', message: 'Message (optional)', email: 'Your email (we’ll send the voucher here)',
+    terms: 'Voucher terms', consent: 'I agree to the voucher terms and to my details being used for this order.', privacy: 'Privacy',
+    pay: 'Continue to payment', paying: 'Redirecting to payment…', secure: 'Payment is handled securely by GoPay.',
+    unavailable: 'Buying vouchers online isn’t available yet. Please call and we’ll prepare one for you.',
+    errors: {
+      invalid: 'Please check the details you entered.', captcha: 'Please confirm you are not a robot.',
+      payment: 'We couldn’t start the payment. Please try again, or call.', unavailable: 'Buying vouchers online isn’t available yet. Please call.',
+      generic: 'Something went wrong. Please try again, or call.',
+    },
+    thanks: { title: 'Gift voucher', waiting: 'Waiting for the payment to be confirmed…', sending: 'Payment received, your voucher is on its way…',
+      done: 'Thank you! We’ve sent your voucher to', spam: 'If you can’t see it, please check your spam folder too.', failed: 'The payment wasn’t completed and you haven’t been charged.',
+      lost: 'We couldn’t find that order.', back: '← Back to the site', again: 'Try again' },
+  },
+};
