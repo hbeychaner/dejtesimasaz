@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
-const base = process.argv[2] || 'http://localhost:4332', out = process.argv[3] || '.';
+import { tmpdir } from 'node:os';
+const base = process.argv[2] || 'http://localhost:4332', out = process.argv[3] || tmpdir();
 const b = await chromium.launch(); let fail = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 const open = (p) => p.evaluate(() => [...document.querySelectorAll('.sheet')].some((e) => e.matches(':target')));

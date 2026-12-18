@@ -9,3 +9,4 @@ worker/.dev.vars
 
 # Original full-size photos (1 GB). Keep local; resized copies live in site/public/img.
 2026 Photos/
+site/f-*.png
