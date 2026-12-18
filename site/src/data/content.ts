@@ -79,6 +79,22 @@ export const serviceGroups: string[][] = [
 
 export const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'dsc01409'];
 
+// Photos for the "Studio U Marjánky" section (Studio panel). Order = order in the lightbox after the studio gallery.
+export const studioPhotos = ['dsc01333', 'dsc01924', 'dsc01368', 'dsc01375', 'dsc01900', 'dsc01360', 'dsc01487'];
+
+export const studioText = {
+  cs: { h: 'Studio U Marjánky', p: [
+    'Studio U Marjánky na Břevnově v Praze 6 je příjemným místem, kde pod jednou střechou působí několik samostatných profesionálů z oblasti péče o tělo, krásu a relaxaci.',
+    'Kromě masáží zde najdete také služby v oblasti kosmetiky, manikúry a pedikúry. Masérnu sdílím se svým kolegou masérem, se kterým se v jejím využívání střídáme.',
+    'Každý z nás se věnuje svému oboru samostatně, s vlastním přístupem a zkušenostmi. Naším společným cílem je nabídnout vám příjemné prostředí a kvalitní služby, díky kterým si můžete dopřát péči o sebe, odpočinek i chvíle pro vlastní pohodu.',
+  ] },
+  en: { h: 'Studio U Marjánky', p: [
+    'Studio U Marjánky in Břevnov, Prague 6, is a welcoming place where several independent professionals in body care, beauty and relaxation work under one roof.',
+    'Besides massage, you’ll find cosmetics, manicure and pedicure. I share the massage room with a fellow massage therapist, and we take turns using it.',
+    'Each of us works independently, with our own approach and experience. Our shared aim is a pleasant space and quality services, so you can enjoy some time for yourself, to rest and unwind.',
+  ] },
+};
+
 export const t = {
   cs: {
     htmlLang: 'cs', title: 'Masáže Praha 6 – Tomáš Kubiena | Dejte si masáž',

@@ -1,5 +1,5 @@
 ---
-import { t, services, serviceGroups, gallery, contact, voucherText, type Lang } from '../data/content';
+import { t, services, serviceGroups, gallery, studioPhotos, studioText, contact, voucherText, type Lang } from '../data/content';
 import reviews from '../data/reviews.json';
 import treatments from '../data/treatments.json';
 const { kind, lang } = Astro.props as { kind: string; lang: Lang };
@@ -32,7 +32,12 @@ const group = Object.fromEntries(treatments.groups.map((g) => [g.slug, g]));
   </section>)}</>)}
 {kind === 'gallery' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{c.galleryH}</h2><p class="mt-2 text-soft">{c.galleryP}</p>
-  <div class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">{gallery.map((g, i) => <button type="button" data-lb={i} aria-label={c.enlarge} class="group overflow-hidden rounded-xl"><img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.04]" /></button>)}</div></>)}
+  <div class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">{gallery.map((g, i) => <button type="button" data-lb={i} aria-label={c.enlarge} class="group overflow-hidden rounded-xl"><img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.04]" /></button>)}</div>
+  <section class="mt-10" aria-labelledby="studio-h">
+    <h3 id="studio-h" class="display text-2xl font-semibold md:text-3xl">{studioText[lang].h}</h3>
+    <div class="mt-3 space-y-3 text-soft">{studioText[lang].p.map((p) => <p>{p}</p>)}</div>
+    <div class="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3">{studioPhotos.map((g, i) => <button type="button" data-lb={gallery.length + i} aria-label={c.enlarge} class="group overflow-hidden rounded-xl"><img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.04]" /></button>)}</div>
+  </section></>)}
 {kind === 'contact' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{c.contactH}</h2><p class="mt-3 text-soft">{c.contactP}</p>
   <a href={`tel:${contact.phoneHref}`} class="display mt-6 block text-4xl font-semibold text-accent">{contact.phone}</a>

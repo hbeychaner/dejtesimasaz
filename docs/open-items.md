@@ -53,6 +53,17 @@ The site's booking form is currently built on Cal.com (my test account). Decide 
 Then I will: (A) point Book buttons at his Reservio page, remove the Cal.com form, update the privacy text (Cal.com → Reservio) and `docs/features.md`; or (B) build on the Reservio API.
 Sections 3 and 6.1 below describe Cal.com and may become obsolete.
 
+## 2c. Studio U Marjánky section (added to the Studio panel)
+
+| # | Question | Answer |
+|---|---|---|
+| 2c.1 🔴 | **Consent** from the colleagues (nail technician, fellow masseur, anyone in the photos) to appear on the website | |
+| 2c.2 🟡 | Names, services and contact/booking links for each colleague? (Today the text names no one – a card per colleague could be added) | |
+| 2c.3 🟡 | Is the text OK for all of them? Does the nail salon / cosmetics have its own name, site, Instagram or Reservio page to link? | |
+| 2c.4 🟡 | The text says he alternates the massage room with a colleague masseur – does that colleague want a mention or booking link? Does it affect Tomáš's available hours? | |
+| 2c.5 🟡 | Preferred photos? Currently: façade, the two masseurs, nail stations, nail technician at work, pedicure room, cosmetics room | |
+| 2c.6 🟡 | Separate page vs. section? It sits at the bottom of the Studio panel (the bottom bar has no room for a 5th button); can be its own page `/studio/` if wanted | |
+
 ## 3. Booking rules (Cal.com – only if we keep it)
 
 | # | Question | Current setting | Answer |
