@@ -85,7 +85,7 @@ export const t = {
   cs: {
     htmlLang: 'cs', title: 'Masáže Praha 6 – Tomáš Kubiena | Dejte si masáž',
     desc: 'Certifikovaný masér Tomáš Kubiena na Praze 6 – Břevnově, přes dvanáct let praxe. Švédská, thajská a havajská masáž, baňkování, lávové kameny a další. Dárkové poukazy.',
-    nav: { about: 'O mně', services: 'Masáže', prices: 'Ceník', gallery: 'Masérna', contact: 'Kontakt' }, book: 'Objednat se', call: 'Zavolat',
+    nav: { about: 'O mně', services: 'Masáže', prices: 'Ceník', gallery: 'Masérna', contact: 'Kontakt' }, book: 'Objednat se', bookNav: 'Objednat', call: 'Zavolat',
     eyebrow: 'Masérna na Praze 6 – Břevnov', h1a: 'Dejte si masáž.', h1b: 'Dopřejte si hodinku klidu.',
     lead: 'Jmenuji se Tomáš Kubiena a na Praze 6 masíruji už přes dvanáct let. Bolí vás záda, jste ve stresu, nebo máte ztuhlé svaly? Zavolejte mi a najdeme termín, který vám bude vyhovovat.',
     aboutH: 'Masáž není jen lehátko, olej a pár tahů', aboutP: [
@@ -105,7 +105,7 @@ export const t = {
   en: {
     htmlLang: 'en', title: 'Massage in Prague 6 – Tomáš Kubiena | Dejte si masáž',
     desc: 'Certified massage therapist Tomáš Kubiena in Prague 6 (Břevnov), with over twelve years’ experience. Swedish, Thai and Hawaiian massage, cupping, hot stones and more. Gift vouchers available.',
-    nav: { about: 'About', services: 'Massages', prices: 'Prices', gallery: 'Studio', contact: 'Contact' }, book: 'Book now', call: 'Call',
+    nav: { about: 'About', services: 'Massages', prices: 'Prices', gallery: 'Studio', contact: 'Contact' }, book: 'Book now', bookNav: 'Book', call: 'Call',
     eyebrow: 'Massage studio · Prague 6, Břevnov', h1a: 'Time for a massage.', h1b: 'Take an hour of calm.',
     lead: 'I’m Tomáš Kubiena, and I’ve been giving massages in Prague 6 for over twelve years. Back pain, stress, stiff muscles? Give me a call and we’ll find a time that suits you.',
     aboutH: 'More than a table, some oil and a few strokes', aboutP: [
@@ -127,14 +127,16 @@ export const t = {
 export const privacy = {
   cs: { title: 'Ochrana osobních údajů', back: '← Zpět na web', h: [
     ['Kdo údaje zpracovává', 'Správcem je Tomáš Kubiena, Bělohorská 42, Praha 6, e-mail info@dejtesimasaz.cz, tel. +420 604 517 383.'],
-    ['Co tento web sbírá', 'Nic. Web nepoužívá cookies ani analytické či reklamní nástroje a nenačítá obsah od třetích stran. Váš prohlížeč si pamatuje jen zvolený jazyk (CZ/EN), a to v úložišti vašeho zařízení. Tento údaj z vašeho počítače ani telefonu nikam neodchází.'],
+    ['Co tento web sbírá', 'Web sám nepoužívá cookies ani analytické či reklamní nástroje. Váš prohlížeč si pamatuje jen zvolený jazyk (CZ/EN), a to v úložišti vašeho zařízení. Obsah třetí strany se načte jen tehdy, když otevřete rezervační formulář (ověření, že nejste robot, viz níže).'],
+    ['Online rezervace', 'Při rezervaci zadáváte jméno, e-mail, telefon a případně poznámku. Použiji je jen k potvrzení a provedení masáže. Rezervace se ukládá v rezervačním systému Cal.com, který pro mě údaje zpracovává, a e-maily o ní vám odesílá. Ochranu proti robotům zajišťuje služba Cloudflare Turnstile, která při zobrazení formuláře posoudí váš prohlížeč. Údaje o zdravotním stavu prosím do poznámky nepište. Údaje smažu, jakmile je nebudu potřebovat.'],
     ['Když mě kontaktujete', 'Když zavoláte, napíšete SMS nebo e-mail, použiji vaše telefonní číslo či e-mailovou adresu jen k domluvě termínu a k odpovědi. Nikomu je nepředávám a smažu je, jakmile je nebudu potřebovat.'],
     ['Odkazy na mapy', 'Odkazy na Google Maps a Mapy.cz otevírají služby třetích stran, které se řídí vlastními zásadami.'],
     ['Vaše práva', 'Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz a právo podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz).'],
   ] },
   en: { title: 'Privacy', back: '← Back to the site', h: [
     ['Who handles your data', 'The data controller is Tomáš Kubiena, Bělohorská 42, Prague 6, email info@dejtesimasaz.cz, phone +420 604 517 383.'],
-    ['What this website collects', 'Nothing. The site uses no cookies, no analytics or advertising tools, and loads nothing from third parties. Your browser remembers only the language you picked (CZ/EN), stored on your own device. That information never leaves your computer or phone.'],
+    ['What this website collects', 'The site itself uses no cookies, analytics or advertising tools. Your browser remembers only the language you picked (CZ/EN), stored on your own device. Third-party content loads only if you open the booking form (the check that you are not a robot, see below).'],
+    ['Online booking', 'When you book you enter your name, email, phone number and, if you like, a note. I use them only to confirm and carry out your massage. The booking is stored in the Cal.com booking system, which processes the data on my behalf and sends you the emails about it. Bot protection is provided by Cloudflare Turnstile, which assesses your browser when the form is shown. Please don’t write any health information in the note. I delete the data once I no longer need it.'],
     ['When you contact me', 'If you call, text or email me, I use your phone number or email address only to arrange your appointment and reply. I don’t share them with anyone, and I delete them once I no longer need them.'],
     ['Map links', 'The links to Google Maps and Mapy.cz open third-party services, which follow their own policies.'],
     ['Your rights', 'You have the right to access, correct or erase your data, and to complain to the Czech Office for Personal Data Protection (uoou.gov.cz).'],
@@ -143,3 +145,55 @@ export const privacy = {
 
 // Optional looping hero video (muted, no audio). Put files in public/video/ and fill these in; the photo is the poster/fallback.
 export const heroVideo: { desktop: string; mobile?: string } | null = null; // e.g. { desktop: '/video/hero.mp4', mobile: '/video/hero-720.mp4' }
+
+// Booking panel text (the booking itself is handled by Cal.com through our own small API, see /worker).
+export const bookText = {
+  cs: {
+    h: 'Objednat se',
+    intro: 'Vyberte masáž, délku a termín. Rezervace je závazná až po potvrzení masérem, odpověď dostanete e-mailem.',
+    treatment: 'Druh masáže', length: 'Délka', date: 'Datum', time: 'Čas',
+    pick: 'Vyberte…', pickFirst: 'Nejdřív vyberte masáž a délku.', loading: 'Načítám volné termíny…',
+    none: 'V nejbližších týdnech nejsou volné termíny. Zavolejte prosím.', pickDate: 'Vyberte den.',
+    name: 'Jméno a příjmení', email: 'E-mail', phone: 'Telefon', notes: 'Poznámka (nepovinné)',
+    consent: 'Souhlasím se zpracováním údajů pro účely rezervace.', privacy: 'Zásady',
+    submit: 'Odeslat rezervaci', sending: 'Odesílám…',
+    policy: 'Platba na místě. Termín můžete změnit nebo zrušit nejpozději 24 hodin předem, později prosím volejte.',
+    okH: 'Děkujeme, žádost je odeslána.', ok: 'Tomáš ji potvrdí e-mailem. Do té doby termín ještě není závazný.',
+    again: 'Další rezervace',
+    errors: {
+      slot_taken: 'Tento termín mezitím někdo obsadil. Vyberte prosím jiný.',
+      captcha: 'Potvrďte prosím, že nejste robot.',
+      phone: 'Telefonní číslo nevypadá správně (například +420 777 123 456).',
+      email: 'Tento e-mail nelze použít, zkontrolujte ho prosím.',
+      too_many: 'Pro tuto masáž už máte dvě aktivní rezervace.',
+      invalid: 'Zkontrolujte prosím vyplněné údaje.',
+      generic: 'Něco se nepovedlo. Zkuste to prosím znovu, nebo zavolejte.',
+    },
+    fallback: 'Online rezervace se právě připravuje. Zatím prosím zavolejte, nebo použijte přímý odkaz:',
+    fallbackLink: 'Rezervovat přes Cal.com',
+  },
+  en: {
+    h: 'Book now',
+    intro: 'Choose your massage, its length and a time. A booking is only confirmed once Tomáš accepts it, and you will hear back by email.',
+    treatment: 'Massage', length: 'Length', date: 'Date', time: 'Time',
+    pick: 'Choose…', pickFirst: 'Please choose a massage and length first.', loading: 'Loading available times…',
+    none: 'There are no free times in the coming weeks. Please call.', pickDate: 'Pick a day.',
+    name: 'Full name', email: 'Email', phone: 'Phone', notes: 'Note (optional)',
+    consent: 'I agree to my details being used to handle this booking.', privacy: 'Privacy',
+    submit: 'Send booking request', sending: 'Sending…',
+    policy: 'Pay on site. You can change or cancel up to 24 hours ahead; after that, please call.',
+    okH: 'Thank you, your request has been sent.', ok: 'Tomáš will confirm it by email. Until then the time is not yet guaranteed.',
+    again: 'Make another booking',
+    errors: {
+      slot_taken: 'That time was just taken. Please pick another.',
+      captcha: 'Please confirm you are not a robot.',
+      phone: 'The phone number doesn’t look right (for example +420 777 123 456).',
+      email: 'That email address can’t be used. Please check it.',
+      too_many: 'You already have two active bookings for this massage.',
+      invalid: 'Please check the details you entered.',
+      generic: 'Something went wrong. Please try again, or call.',
+    },
+    fallback: 'Online booking is being set up. For now, please call, or use the direct link:',
+    fallbackLink: 'Book via Cal.com',
+  },
+};

@@ -1,0 +1,190 @@
+---
+import booking from '../data/booking.json';
+import { bookText, contact, type Lang } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const b = bookText[lang];
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const api = import.meta.env.PUBLIC_BOOKING_API ?? '';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+const live = Boolean(api && siteKey);
+const field = 'mt-1 w-full rounded-xl border border-line bg-surface/70 px-3.5 py-2.5 text-[.95rem] text-text outline-none transition placeholder:text-soft/60 focus:border-accent focus:ring-2 focus:ring-accent/30';
+const lab = 'label block text-soft';
+const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
+---
+<h2 class="display text-3xl font-semibold md:text-4xl">{b.h}</h2>
+<p class="mt-2 text-soft">{b.intro}</p>
+
+{!live && (
+  <div class="mt-6 rounded-2xl border border-line bg-surface/60 p-5 text-soft">
+    <p>{b.fallback}</p>
+    <p class="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+      <a href={`tel:${contact.phoneHref}`} class="rounded-full bg-accent px-4 py-2.5 text-on-accent">{contact.phone}</a>
+      <a href={`https://cal.com/${booking.username}`} class="rounded-full border border-line px-4 py-2.5 text-text hover:bg-accent-soft">{b.fallbackLink}</a>
+    </p>
+  </div>
+)}
+
+{live && (
+  <div id="bk" data-api={api} data-sitekey={siteKey} data-bklang={lang} data-i18n={JSON.stringify(b)}>
+    <form id="bk-form" class="mt-6 space-y-5" novalidate>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class={lab}>{b.treatment}
+          <select id="bk-g" required class={field + ' normal-case tracking-normal font-normal'}>
+            <option value="">{b.pick}</option>
+            {booking.groups.map((g) => <option value={g.slug}>{g[lang]}</option>)}
+          </select>
+        </label>
+        <label class={lab}>{b.length}
+          <select id="bk-d" required disabled class={field + ' normal-case tracking-normal font-normal'}><option value="">{b.pick}</option></select>
+        </label>
+      </div>
+
+      <div>
+        <p class={lab}>{b.date}</p>
+        <p id="bk-hint" class="mt-2 text-sm text-soft">{b.pickFirst}</p>
+        <div id="bk-days" class="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]" role="radiogroup" aria-label={b.date}></div>
+      </div>
+      <div id="bk-times-wrap" hidden>
+        <p class={lab}>{b.time}</p>
+        <div id="bk-times" class="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={b.time}></div>
+      </div>
+
+      <div id="bk-details" hidden class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class={lab}>{b.name}<input id="bk-name" required maxlength="80" autocomplete="name" class={field + ' normal-case tracking-normal font-normal'} /></label>
+          <label class={lab}>{b.phone}<input id="bk-phone" required type="tel" maxlength="25" autocomplete="tel" placeholder="+420 …" class={field + ' normal-case tracking-normal font-normal'} /></label>
+        </div>
+        <label class={lab}>{b.email}<input id="bk-email" required type="email" maxlength="200" autocomplete="email" class={field + ' normal-case tracking-normal font-normal'} /></label>
+        <label class={lab}>{b.notes}<textarea id="bk-notes" rows="2" maxlength="500" class={field + ' normal-case tracking-normal font-normal'}></textarea></label>
+        <input id="bk-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+        <label class="flex items-start gap-2.5 text-sm text-soft"><input id="bk-consent" type="checkbox" required class="mt-0.5 h-4 w-4 accent-[var(--color-accent)]" /><span>{b.consent} <a href={privacy} class="text-accent underline underline-offset-4">{b.privacy}</a></span></label>
+        <div id="bk-ts" class="min-h-[65px]"></div>
+        <p id="bk-err" role="alert" class="hidden rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-text"></p>
+        <button id="bk-submit" type="submit" class="w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-hover disabled:opacity-60">{b.submit}</button>
+      </div>
+      <p class="text-sm text-soft">{b.policy}</p>
+    </form>
+
+    <div id="bk-ok" hidden class="mt-6 rounded-2xl border border-line bg-accent-soft/60 p-6 text-center">
+      <p class="display text-2xl font-semibold">{b.okH}</p>
+      <p class="mt-2 text-soft">{b.ok}</p>
+      <button id="bk-again" type="button" class="mt-5 rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:bg-accent-soft">{b.again}</button>
+    </div>
+  </div>
+)}
+
+<script>
+  import booking from '../data/booking.json';
+  const root = document.getElementById('bk');
+  if (root) {
+    const API = root.dataset.api!, KEY = root.dataset.sitekey!, lang = root.dataset.bklang as 'cs' | 'en';
+    const T = JSON.parse(root.dataset.i18n!);
+    const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+    const g = $<HTMLSelectElement>('bk-g'), d = $<HTMLSelectElement>('bk-d'), hint = $('bk-hint'), days = $('bk-days');
+    const timesWrap = $('bk-times-wrap'), times = $('bk-times'), details = $('bk-details'), err = $('bk-err'), submit = $<HTMLButtonElement>('bk-submit');
+    const tz = 'Europe/Prague', locale = lang === 'cs' ? 'cs-CZ' : 'en-GB';
+    const fmtDay = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: tz });
+    const fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone: tz });
+    const fmtTime = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: tz });
+    const chip = 'rounded-full border border-line bg-surface/70 px-3.5 py-2 text-sm font-medium whitespace-nowrap text-text transition hover:bg-accent-soft aria-checked:border-accent aria-checked:bg-accent aria-checked:text-on-accent';
+    let byDay: Record<string, string[]> = {}, chosen = '', widget: string | undefined, tsLoaded: Promise<void> | undefined, run = 0;
+
+    const money = (n: number) => n.toLocaleString(locale).replace(/\u00a0/g, ' ') + (lang === 'cs' ? ' Kč' : ' CZK');
+    const showErr = (m: string) => { err.textContent = m; err.classList.toggle('hidden', !m); };
+
+    function loadTurnstile() {
+      tsLoaded ??= new Promise((res) => {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true; s.onload = () => res(); document.head.appendChild(s);
+      });
+      return tsLoaded;
+    }
+    async function mountTurnstile() {
+      await loadTurnstile();
+      const ts = (window as any).turnstile;
+      if (widget === undefined) widget = ts.render('#bk-ts', { sitekey: KEY, language: lang, theme: 'auto' });
+      else ts.reset(widget);
+    }
+    // Load the CAPTCHA script only when the panel is opened.
+    const onHash = () => { if (location.hash === '#book') loadTurnstile(); };
+    addEventListener('hashchange', onHash); onHash();
+
+    g.addEventListener('change', () => {
+      const grp = booking.groups.find((x) => x.slug === g.value);
+      d.innerHTML = '';
+      if (!grp) { d.disabled = true; d.innerHTML = `<option value="">${T.pick}</option>`; reset(); return; }
+      d.disabled = false;
+      if (grp.options.length > 1) d.add(new Option(T.pick, ''));
+      for (const o of grp.options) d.add(new Option([`${o.min} min`, o[lang], money(o.price)].filter(Boolean).join(' · '), String(o.min)));
+      if (grp.options.length === 1) d.value = String(grp.options[0].min);
+      d.dispatchEvent(new Event('change'));
+    });
+    d.addEventListener('change', async () => {
+      reset();
+      if (!g.value || !d.value) return;
+      const my = ++run;
+      hint.textContent = T.loading; hint.hidden = false;
+      try {
+        const r = await fetch(`${API}/api/slots?group=${encodeURIComponent(g.value)}&duration=${d.value}`);
+        const j = await r.json();
+        if (my !== run) return;
+        byDay = {};
+        for (const s of j.slots as string[]) (byDay[fmtKey.format(new Date(s))] ??= []).push(s);
+        const keys = Object.keys(byDay);
+        hint.textContent = keys.length ? T.pickDate : T.none;
+        for (const k of keys) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = chip; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+          b.textContent = fmtDay.format(new Date(byDay[k][0]));
+          b.addEventListener('click', () => pickDay(k, b));
+          days.appendChild(b);
+        }
+      } catch { if (my === run) hint.textContent = T.errors.generic; }
+    });
+    function pickDay(k: string, btn: HTMLElement) {
+      days.querySelectorAll('[role=radio]').forEach((x) => x.setAttribute('aria-checked', String(x === btn)));
+      times.innerHTML = ''; chosen = ''; details.hidden = true; timesWrap.hidden = false;
+      for (const s of byDay[k]) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = chip; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+        b.textContent = fmtTime.format(new Date(s));
+        b.addEventListener('click', () => {
+          times.querySelectorAll('[role=radio]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+          chosen = s; details.hidden = false; showErr(''); mountTurnstile();
+          details.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+        times.appendChild(b);
+      }
+    }
+    function reset() {
+      days.innerHTML = ''; times.innerHTML = ''; timesWrap.hidden = true; details.hidden = true; chosen = ''; showErr('');
+      hint.hidden = false; hint.textContent = g.value && d.value ? T.loading : T.pickFirst;
+    }
+
+    $('bk-form').addEventListener('submit', async (e) => {
+      e.preventDefault(); showErr('');
+      const v = (id: string) => ($<HTMLInputElement>(id).value || '').trim();
+      if (!chosen || !v('bk-name') || !v('bk-email') || !v('bk-phone') || !$<HTMLInputElement>('bk-consent').checked) return showErr(T.errors.invalid);
+      const token = (window as any).turnstile?.getResponse(widget);
+      if (!token) return showErr(T.errors.captcha);
+      submit.disabled = true; const label = submit.textContent; submit.textContent = T.sending;
+      try {
+        const r = await fetch(`${API}/api/book`, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ group: g.value, duration: Number(d.value), start: chosen, name: v('bk-name'), email: v('bk-email'), phone: v('bk-phone'), notes: v('bk-notes'), website: v('bk-web'), token, lang }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { $('bk-form').hidden = true; $('bk-ok').hidden = false; return; }
+        showErr(T.errors[j.error] ?? T.errors.generic);
+        if (j.error === 'slot_taken') d.dispatchEvent(new Event('change'));
+        else (window as any).turnstile?.reset(widget);
+      } catch { showErr(T.errors.generic); }
+      finally { submit.disabled = false; submit.textContent = label; }
+    });
+    $('bk-again').addEventListener('click', () => {
+      $('bk-ok').hidden = true; $('bk-form').hidden = false; ($('bk-form') as HTMLFormElement).reset();
+      g.dispatchEvent(new Event('change')); (window as any).turnstile?.reset(widget);
+    });
+  }
+</script>

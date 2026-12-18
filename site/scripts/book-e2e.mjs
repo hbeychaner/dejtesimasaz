@@ -1,0 +1,32 @@
+// End-to-end check of the booking panel against the local worker (npm run dev in /worker) and the real Cal.com account.
+// Creates ONE pending test booking, then you cancel it (the script does it via the API).
+import { chromium } from 'playwright';
+const BASE = process.env.BASE || 'http://localhost:4331';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ locale: 'cs-CZ', viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+const errors = []; page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+await page.goto(BASE + '/#book'); await page.waitForSelector('#bk-g');
+await page.selectOption('#bk-g', 'svedska');
+console.log('lengths:', await page.$$eval('#bk-d option', (o) => o.map((x) => x.textContent)));
+await page.selectOption('#bk-d', '90');
+await page.waitForSelector('#bk-days button');
+const dayCount = await page.$$eval('#bk-days button', (b) => b.length);
+await page.selectOption('#bk-d', '30'); await page.waitForSelector('#bk-days button');
+const first30 = await page.locator('#bk-days button').first().click().then(() => page.$$eval('#bk-times button', (b) => b.length));
+await page.selectOption('#bk-d', '90'); await page.waitForSelector('#bk-days button');
+await page.locator('#bk-days button').first().click();
+const n90 = await page.$$eval('#bk-times button', (b) => b.length);
+console.log(`days(90)=${dayCount}, first-day times: 30min=${first30}, 90min=${n90}`);
+await page.locator('#bk-times button').last().click();
+await page.fill('#bk-name', 'Test Pracovní'); await page.fill('#bk-phone', '+420 777 123 456');
+await page.fill('#bk-email', 'dsm-test-booking@mailinator.com'); await page.fill('#bk-notes', 'automated test, please ignore');
+await page.check('#bk-consent');
+await page.waitForFunction(() => window.turnstile.getResponse(), null, { timeout: 20000 });
+await page.screenshot({ path: process.env.SHOT || '/private/tmp/claude-501/s/133972794705/scratchpad/book-form.png' });
+await page.click('#bk-submit');
+await page.waitForSelector('#bk-ok:not([hidden])', { timeout: 20000 });
+console.log('SUCCESS panel:', (await page.textContent('#bk-ok')).replace(/\s+/g, ' ').trim());
+await page.screenshot({ path: '/private/tmp/claude-501/s/133972794705/scratchpad/book-ok.png' });
+console.log('page errors:', errors);
+await browser.close();

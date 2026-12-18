@@ -4,3 +4,5 @@ dist/
 .DS_Store
 raw/
 site/.astro/
+
+worker/.dev.vars

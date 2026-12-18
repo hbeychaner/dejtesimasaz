@@ -1,0 +1,10 @@
+name = "dejtesimasaz-booking"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+# Comma-separated list of sites allowed to call this API from a browser.
+ALLOWED_ORIGINS = "https://hbeychaner.github.io,https://dejtesimasaz.cz,http://localhost:4331,http://localhost:4321,http://127.0.0.1:4331"
+
+# Secrets (never commit): set with `npx wrangler secret put CAL_API_KEY` and `... TURNSTILE_SECRET`.
+# For local dev put them in worker/.dev.vars (gitignored).
