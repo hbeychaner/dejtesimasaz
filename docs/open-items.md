@@ -37,7 +37,23 @@ Where an answer changes the site, the "Then" column says what I (Claude) will do
 | 2.5 🟡 | Contraindications ("when massage isn't suitable") – approve wording | |
 | 2.6 🟡 | **Reviews**: the two on the site (David Svoboda, Michael W Everett) came from the old site – OK to keep with full names? Does he have a Google Business profile? (paste its reviews link into `reviews.json` → "More reviews on Google" appears.) Ask 3–5 happy clients for a short quote + permission | |
 
-## 3. Booking rules (Cal.com)
+## 2b. 🔴 Booking system: he uses **Reservio**, not Cal.com
+The site's booking form is currently built on Cal.com (my test account). Decide before launch:
+
+| # | Question | Answer |
+|---|---|---|
+| 2b.1 | Which **Reservio plan** is he on? (API needs *Pro*; no free tier found) | |
+| 2b.2 | His Reservio **booking page link** (to point "Book now" at it) | |
+| 2b.3 | Does his Reservio have **manual approval** of requests? Required phone number? Spam/CAPTCHA protection? | |
+| 2b.4 | Can clients **reschedule only >24 h ahead** in Reservio? Can he set a cancellation limit? | |
+| 2b.5 | Does he want to **keep Reservio** (recommended: link to it, no migration) or move to Cal.com? | |
+| 2b.6 | If he wants our own form on the site: ask Reservio support for **API docs** and whether it's in his plan (no webhooks, so new bookings can't be pushed to us) | |
+| 2b.7 | Does Reservio offer an **embeddable booking widget/button** for websites? | |
+
+Then I will: (A) point Book buttons at his Reservio page, remove the Cal.com form, update the privacy text (Cal.com → Reservio) and `docs/features.md`; or (B) build on the Reservio API.
+Sections 3 and 6.1 below describe Cal.com and may become obsolete.
+
+## 3. Booking rules (Cal.com – only if we keep it)
 
 | # | Question | Current setting | Answer |
 |---|---|---|---|
@@ -73,7 +89,7 @@ Where an answer changes the site, the "Then" column says what I (Claude) will do
 
 ## 6. Tasks for Tomáš (step by step)
 
-### 6.1 Cal.com (booking)
+### 6.1 Cal.com (booking) – only if we keep it; see 2b
 1. Create an account at cal.com with his email (free plan).
 2. Install the Cal.com app on his phone, turn on push + email notifications.
 3. Settings → Calendars: connect his calendar.
