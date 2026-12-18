@@ -7,9 +7,9 @@ const open = (p) => p.evaluate(() => [...document.querySelectorAll('.sheet')].so
 // close behaviours
 let ctx = await b.newContext({ viewport: { width: 1360, height: 860 }, locale: 'cs' }); let p = await ctx.newPage();
 await p.goto(base + '/', { waitUntil: 'networkidle' });
-await p.click('nav a[href="#prices"]'); await p.waitForTimeout(500);
-ok(await open(p), 'nav click opens Ceník'); await p.screenshot({ path: out + '/f-prices.png' });
-await p.click('#prices a[title="Zavřít"]'); ok(!(await open(p)), '✕ closes');
+await p.click('nav a[href="#services"]'); await p.waitForTimeout(500);
+ok(await open(p), 'nav click opens Masáže a ceník'); await p.screenshot({ path: out + '/f-prices.png' });
+await p.click('#services a[title="Zavřít"]'); ok(!(await open(p)), '✕ closes');
 await p.click('nav a[href="#services"]'); await p.keyboard.press('Escape'); await p.waitForTimeout(200); ok(!(await open(p)), 'Esc closes');
 await p.click('nav a[href="#about"]'); await p.mouse.click(40, 300); await p.waitForTimeout(200); ok(!(await open(p)), 'clicking outside closes');
 await p.click('nav a[href="#contact"]'); await p.waitForTimeout(400); await p.screenshot({ path: out + '/f-contact.png' });
@@ -30,5 +30,5 @@ ctx = await b.newContext({ locale: 'en' }); p = await ctx.newPage(); await p.got
 await p.click('[data-lang="cs"]'); await p.waitForLoadState('networkidle'); ok(new URL(p.url()).pathname === '/', 'EN browser can switch to CS and stay'); await ctx.close();
 // mobile
 ctx = await b.newContext({ viewport: { width: 390, height: 800 }, locale: 'en' }); p = await ctx.newPage(); await p.goto(base + '/en/', { waitUntil: 'networkidle' });
-await p.screenshot({ path: out + '/f-mob.png' }); await p.click('nav a[href="#prices"]'); await p.waitForTimeout(500); await p.screenshot({ path: out + '/f-mob-prices.png' });
+await p.screenshot({ path: out + '/f-mob.png' }); await p.click('nav a[href="#services"]'); await p.waitForTimeout(500); await p.screenshot({ path: out + '/f-mob-prices.png' });
 await b.close(); console.log(fail ? `${fail} FAILED` : 'ALL PASSED');

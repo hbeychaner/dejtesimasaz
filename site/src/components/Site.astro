@@ -2,13 +2,14 @@
 import '../styles/global.css';
 import PanelBody from './PanelBody.astro';
 import Booking from './Booking.astro';
+import Lightbox from './Lightbox.astro';
 import { t, contact, prices, heroVideo, type Lang } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const c = t[lang];
 const here = lang === 'cs' ? '/' : '/en/';
 const origin = (Astro.site ?? new URL('https://dejtesimasaz.cz')).origin;
-const kinds = ['services', 'prices', 'about', 'gallery', 'contact'] as const;
+const kinds = ['services', 'about', 'gallery', 'contact'] as const;
 const sheets = [...kinds, 'book'] as const;
 const nav = kinds.map((k) => [k, c.nav[k]] as const);
 const closeLabel = lang === 'cs' ? 'Zavřít' : 'Close';
@@ -70,7 +71,7 @@ const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{
       <p class="mt-6 max-w-xl text-lg text-white/90">{c.lead}</p>
       <p class="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
         <a href="#book" class="rounded-full bg-[#f4ead9] px-6 py-3 text-[#3a2a20] shadow-lg shadow-black/20 transition hover:bg-white">{c.book}</a>
-        <a href={`tel:${contact.phoneHref}`} class="rounded-full border border-white/50 px-6 py-3 text-white backdrop-blur-sm transition hover:bg-white/15">{c.call} · {contact.phone}</a>
+        <a href={`tel:${contact.phoneHref}`} class="rounded-full border border-white/50 px-6 py-3 text-white backdrop-blur-sm transition hover:bg-white/15">{c.call}</a>
       </p>
     </div>
   </main>
@@ -87,8 +88,9 @@ const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{
 
   <nav class="glass fixed bottom-4 left-1/2 z-30 flex w-[calc(100vw-1.5rem)] max-w-max -translate-x-1/2 justify-between gap-0.5 overflow-x-auto rounded-full p-1 shadow-xl shadow-black/20 [scrollbar-width:none] md:bottom-6 md:w-auto md:gap-1 md:p-1.5" aria-label="Menu">
     {nav.map(([k, l]) => <a href={`#${k}`} class="rounded-full px-2 py-2.5 text-[.74rem] font-medium whitespace-nowrap text-text transition hover:bg-accent hover:text-on-accent min-[400px]:px-2.5 min-[400px]:text-[.8rem] md:px-4 md:text-sm">{l}</a>)}
-    <a href="#book" class="shrink-0 rounded-full bg-accent px-3 py-2.5 text-[.8rem] font-semibold whitespace-nowrap text-on-accent md:px-5 md:text-sm"><span class="md:hidden">{c.bookNav}</span><span class="hidden md:inline">{c.book}</span></a>
   </nav>
+
+  <Lightbox lang={lang} />
 
   <script is:inline>
     (function () {

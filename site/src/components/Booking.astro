@@ -182,6 +182,13 @@ const privacy = B + (lang === 'cs' ? '/privacy/' : '/en/privacy/');
       } catch { showErr(T.errors.generic); }
       finally { submit.disabled = false; submit.textContent = label; }
     });
+    // Cards in "Massages & prices" link here with a treatment and length already chosen.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLElement>('[data-book-group]');
+      if (!a) return;
+      g.value = a.dataset.bookGroup!; g.dispatchEvent(new Event('change'));
+      d.value = a.dataset.bookMin!; d.dispatchEvent(new Event('change'));
+    });
     $('bk-again').addEventListener('click', () => {
       $('bk-ok').hidden = true; $('bk-form').hidden = false; ($('bk-form') as HTMLFormElement).reset();
       g.dispatchEvent(new Event('change')); (window as any).turnstile?.reset(widget);
