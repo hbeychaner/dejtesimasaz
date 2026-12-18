@@ -80,17 +80,17 @@ export const serviceGroups: string[][] = [
 export const gallery = ['dsc01458', 'dsc01411', 'dsc01424', 'dsc01391', 'dsc01396', 'dsc01409'];
 
 // Photos for the "Studio U Marjánky" section (Studio panel). Order = order in the lightbox after the studio gallery.
-export const studioPhotos = ['dsc01333', 'dsc01924', 'dsc01368', 'dsc01375', 'dsc01900', 'dsc01360', 'dsc01487'];
+export const studioPhotos = ['dsc01333', 'dsc01924', 'dsc01368', 'dsc01900', 'dsc01360', 'dsc01487'];
 
 export const studioText = {
   cs: { h: 'Studio U Marjánky', p: [
     'Studio U Marjánky na Břevnově v Praze 6 je příjemným místem, kde pod jednou střechou působí několik samostatných profesionálů z oblasti péče o tělo, krásu a relaxaci.',
-    'Kromě masáží zde najdete také služby v oblasti kosmetiky, manikúry a pedikúry. Masérnu sdílím se svým kolegou masérem, se kterým se v jejím využívání střídáme.',
+    'Kromě masáží zde najdete také služby v oblasti kosmetiky, manikúry a pedikúry. Masérnu sdílím se svým kolegou masérem, se kterým se v jejím využívání střídáme. Masérna je klidná, voní oleji a svíčkami a tramvaj Marjánka je minutu chůze.',
     'Každý z nás se věnuje svému oboru samostatně, s vlastním přístupem a zkušenostmi. Naším společným cílem je nabídnout vám příjemné prostředí a kvalitní služby, díky kterým si můžete dopřát péči o sebe, odpočinek i chvíle pro vlastní pohodu.',
   ] },
   en: { h: 'Studio U Marjánky', p: [
     'Studio U Marjánky in Břevnov, Prague 6, is a welcoming place where several independent professionals in body care, beauty and relaxation work under one roof.',
-    'Besides massage, you’ll find cosmetics, manicure and pedicure. I share the massage room with a fellow massage therapist, and we take turns using it.',
+    'Besides massage, you’ll find cosmetics, manicure and pedicure. I share the massage room with a fellow massage therapist, and we take turns using it. The room is calm, scented with oils and candles, and the Marjánka tram stop is a minute’s walk away.',
     'Each of us works independently, with our own approach and experience. Our shared aim is a pleasant space and quality services, so you can enjoy some time for yourself, to rest and unwind.',
   ] },
 };
@@ -110,7 +110,7 @@ export const t = {
     contraH: 'Kdy masáž nelze', contra: 'Masáž neprovádím při cukrovce, vysokém krevním tlaku, v prvním trimestru těhotenství ani při zánětlivých, horečnatých a onkologických onemocněních. Dbejte prosím na hygienu a na masáž nechoďte s bradavicemi nebo plísní nohou.',
     pricesH: 'Ceník', min: 'min', czk: 'Kč',
     giftH: 'Dárkové poukazy', gift: 'Udělejte radost svým blízkým a darujte jim poukaz na masáž. Vypíšu ho na konkrétní masáž nebo na určitou částku a obdarovaný si pak sám vybere, na co kredit využije. Poukazy prodávám v masérně i online. Platí dvanáct měsíců od zakoupení. Platnost lze prodloužit jen při nemoci nebo jiných vážných komplikacích na vaší či mojí straně, vždy ale před jejím vypršením. Pokud se na domluvený termín nedostavíte a neomluvíte se alespoň 24 hodin předem, poukaz nebo jeho část propadá. Platbu za poukaz nelze vrátit.',
-    galleryH: 'Masérna pod Strahovským stadionem', galleryP: 'Klidné prostředí, vůně olejů a svíček a tramvaj Marjánka na minutu chůze. Fotku zvětšíte kliknutím.',
+    galleryH: 'Studio U Marjánky', galleryP: 'Klidné prostředí, vůně olejů a svíček a tramvaj Marjánka na minutu chůze. Fotku zvětšíte kliknutím.',
     contactH: 'Objednejte se', contactP: 'Zavolejte mi nebo napište SMS, domluvíme se nejrychleji. Dáte-li přednost e-mailu, nezapomeňte uvést telefon, ozvu se vám.',
     find: 'Jak mě najdete', findP: 'Masérnu najdete pod Strahovským stadionem na Praze 6, kousek od tramvajové zastávky Marjánka. Pokud pojedete autem, můžete zaparkovat u hotelu Pyramida nebo v okolních ulicích.',
     privacy: 'Ochrana osobních údajů', rights: 'Všechna práva vyhrazena.',
@@ -129,7 +129,7 @@ export const t = {
     contraH: 'When massage isn’t suitable', contra: 'I don’t offer massage if you have diabetes, high blood pressure, or an inflammatory, feverish or cancerous condition, or during the first trimester of pregnancy. Please arrive freshly washed, and not with warts or athlete’s foot.',
     pricesH: 'Prices', min: 'min', czk: 'CZK',
     giftH: 'Gift vouchers', gift: 'Give someone close to you a massage voucher. I can write it for a specific massage or for a set amount, and the recipient chooses how to use the credit. Vouchers are sold at the studio and online, and are valid for twelve months from purchase. The validity can be extended only in case of illness or other serious circumstances on either side, and always before it expires. If you miss an appointment without giving me at least 24 hours’ notice, the voucher, or the part of it for that session, is forfeited. Vouchers are non-refundable.',
-    galleryH: 'The studio below Strahov Stadium', galleryP: 'A calm space scented with oils and candles, a minute’s walk from the Marjánka tram stop. Tap a photo to enlarge it.',
+    galleryH: 'Studio U Marjánky', galleryP: 'A calm space scented with oils and candles, a minute’s walk from the Marjánka tram stop. Tap a photo to enlarge it.',
     contactH: 'Get in touch', contactP: 'Call or text me and we’ll quickly find a time. If you prefer email, please include your phone number and I’ll call you back.',
     find: 'Finding the studio', findP: 'The studio is just below Strahov Stadium in Prague 6, a short walk from the Marjánka tram stop. If you’re coming by car, you can park by Hotel Pyramida or on the surrounding streets.',
     privacy: 'Privacy', rights: 'All rights reserved.',
