@@ -76,6 +76,33 @@ Do this at a quiet hour (e.g. early morning), with the old site left intact unti
 - [ ] After about 30 days with no problems, cancel the old WordPress hosting. Keep the backup from Phase 0 and the `mirror/` folder.
 - [ ] Later: hero video (the slot is built in), then the booking and calendar module.
 
+## Online booking (decided: hosted Cal.com, free plan)
+
+**Why Cal.com:** about 100 bookings a month (5 a day, 5 days a week) is over Reservio's free cap of 40 per rolling 30 days, and SimplyBook caps at 50. Cal.com's free plan is one user with no usage limits (confirm on cal.com/pricing). Building our own was considered and postponed: more maintenance, security and email-deliverability work than a one-person practice justifies. Revisit only if Cal.com fails the test below.
+
+**Rules Tomáš wants**
+- Client picks the massage type first (one Cal.com event type per treatment, 14 in total, lengths from the price list).
+- Manual approval of every booking ("requires confirmation").
+- Clients can cancel or reschedule only more than 24 h ahead. Closer than that: call.
+- Cancellation policy written on the booking page and on our site.
+- Spam protection: manual approval, email verification of the booker, CAPTCHA if available.
+- No health questions in the booking form (name, phone and email only).
+- Privacy page names Cal.com as a processor.
+
+**Test checklist (free account, before building anything)**
+1. Create one event type and turn on requires confirmation.
+2. Set minimum notice and the minimum reschedule notice to 24 h; check a client cannot cancel or reschedule inside 24 h.
+3. Book from a phone. Can Tomáš approve and reject from the Cal.com mobile app? If not, is the mobile web dashboard good enough?
+4. Is email verification of the booker available on the free plan?
+5. Is a CAPTCHA or bot protection available? If not, manual approval has to carry it.
+6. Does the client-facing booking page appear in Czech? Can we set the language, and the event titles and descriptions in Czech?
+7. Are working hours, breaks, buffers between sessions and days off easy to set from the phone?
+8. Does it sync to his phone's calendar, and do the emails (booking received, approved, rejected, reminder) look right and avoid spam folders?
+
+**Fallback if it fails:** Reservio paid plan (about 200 Kč a month excl. VAT, 200 bookings per 30 days; verify current prices), or build our own on Cloudflare Workers.
+
+**Site integration (after the test):** the "Book / Rezervovat" button opens the Cal.com page, either as a link or as an embed in a new sheet. The link is more robust. Update the privacy page and the cancellation text at the same time.
+
 ## Decisions needed
 
 1. Option 1 (Cloudflare Pages), 2 (upload to current hosting) or 3 (WordPress theme)?
