@@ -1,39 +1,79 @@
 ---
 import '../styles/global.css';
-import Brand from './Brand.astro';
-import { studioPage, studioPhotos, type Lang } from '../data/content';
+import { studioPage, contact, t, type Lang } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
-const p = studioPage[lang]; const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const p = studioPage[lang], c = t[lang]; const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = B + (lang === 'cs' ? '/' : '/en/');
 const origin = 'https://dejtesimasaz.cz', path = lang === 'cs' ? '/studio/' : '/en/studio/';
 const gal = ['dsc01333', 'dsc01924', 'dsc01368', 'dsc01360', 'dsc01424', 'dsc01409'];
+const ids = ['massage', 'nails', 'cosmetics', 'studio'] as const;
+const sheets = [...ids];
+const closeLabel = lang === 'cs' ? 'Zavřít' : 'Close';
+const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{background:var(--color-accent);color:var(--color-on-accent)}`).join('\n');
+const bg = 'dsc01900';
 ---
 <!doctype html>
-<html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_NOINDEX ? 'noindex, nofollow' : 'index,follow'} />
-<title>{p.title} – Břevnov, Praha 6 | Tomáš Kubiena</title>
-<meta name="description" content={p.lead} />
+<html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+{import.meta.env.PUBLIC_NOINDEX ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index,follow" />}
+<title>{p.title} – Břevnov, Praha 6</title><meta name="description" content={p.lead} />
 <link rel="canonical" href={origin + path} /><link rel="alternate" hreflang="cs" href={origin + '/studio/'} /><link rel="alternate" hreflang="en" href={origin + '/en/studio/'} />
 <meta property="og:title" content={p.title} /><meta property="og:description" content={p.lead} /><meta property="og:image" content={`${origin}/img/og.jpg`} />
-<link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /><link rel="apple-touch-icon" href={B + '/apple-touch-icon.png'} /></head>
-<body class="relative min-h-[100svh]">
-  <img src={B + '/img/full/dsc01900.jpg'} alt="" class="fixed inset-0 -z-10 h-full w-full object-cover" /><div class="fixed inset-0 -z-10 bg-[#2b1a10]/60 backdrop-blur-sm"></div>
-  <main class="mx-auto max-w-3xl px-4 py-8 md:py-14">
-    <article class="glass rounded-[2rem] p-6 md:p-12">
-      <div class="flex items-center justify-between gap-4"><Brand href={home} tone="dark" />
-        <span class="flex rounded-full bg-muted/70 p-1 text-xs font-semibold"><a href={B + '/studio/'} hreflang="cs" aria-current={lang === 'cs' ? 'true' : undefined} class="rounded-full px-3 py-1.5 aria-[current]:bg-accent aria-[current]:text-on-accent">CS</a><a href={B + '/en/studio/'} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined} class="rounded-full px-3 py-1.5 aria-[current]:bg-accent aria-[current]:text-on-accent">EN</a></span></div>
-      <a href={home} class="mt-6 inline-block text-sm text-accent">{p.back}</a>
-      <h1 class="display mt-3 text-4xl font-semibold md:text-5xl">{p.title}</h1>
-      <p class="mt-3 text-lg text-soft">{p.lead}</p>
-      <div class="mt-8 space-y-5">{p.sections.map((s) => (
-        <section class="grid gap-4 overflow-hidden rounded-2xl bg-accent-soft sm:grid-cols-[minmax(0,2fr)_3fr]">
-          <img src={`${B}/img/${s.img}.jpg`} alt="" loading="lazy" class="h-full max-h-64 w-full object-cover sm:max-h-none" />
-          <div class="p-5 sm:py-6 sm:pr-6 sm:pl-1"><h2 class="display text-2xl font-semibold">{s.h}</h2><p class="mt-2 leading-relaxed text-soft">{s.p}</p>
-            {s.href && <a href={B + s.href} class="mt-3 inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent">{s.cta}</a>}</div>
-        </section>))}</div>
-      <h2 class="display mt-10 text-2xl font-semibold">{p.gallery}</h2>
-      <div class="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3">{gal.map((g) => <img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover" />)}</div>
-      <h2 class="display mt-10 text-2xl font-semibold">{p.where}</h2><p class="mt-2 text-soft">{p.whereP}</p>
-      <p class="mt-6"><a href={home + '#book'} class="inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent">{p.book}</a></p>
-    </article>
+<link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /><link rel="apple-touch-icon" href={B + '/apple-touch-icon.png'} />
+<style is:global set:html={openRules}></style></head>
+<body class="relative min-h-[100svh] overflow-x-hidden">
+  <img src={`${B}/img/full/${bg}.jpg`} alt="" fetchpriority="high" style="object-position:50% 30%" class="fixed inset-0 -z-10 h-full w-full object-cover" />
+  <div class="fixed inset-0 -z-10 bg-gradient-to-t from-[#2b1a10]/85 via-[#4a3020]/25 to-[#2b1a10]/35"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-r from-[#2b1a10]/55 via-[#2b1a10]/10 to-transparent"></div>
+
+  <a href={home} class="fixed top-4 left-4 z-40 flex items-center gap-3 text-white [text-shadow:0_1px_10px_rgb(0_0_0/.45)]" aria-label={p.home}>
+    <img src={B + '/img/logo-mark.svg'} alt="" class="h-11 w-auto drop-shadow-[0_1px_6px_rgb(0_0_0/.35)] md:h-14" />
+    <span class="h-10 w-px bg-[#e0b98c]/70 md:h-12"></span>
+    <span class="flex flex-col leading-none"><span class="display text-[.8rem] font-medium tracking-[.28em] md:text-base">TOMÁŠ KUBIENA</span><span class="mt-1.5 text-[.62rem] tracking-[.12em] text-[#e8c79c] md:text-xs">← {lang === 'cs' ? 'ZPĚT NA MASÁŽE' : 'BACK TO MASSAGE'}</span></span>
+  </a>
+  <div class="glass fixed top-4 right-4 z-40 flex rounded-full p-1 text-xs font-semibold" role="group" aria-label="Language">
+    <a href={B + '/studio/'} hreflang="cs" data-lang="cs" aria-current={lang === 'cs' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">CS</a>
+    <a href={B + '/en/studio/'} hreflang="en" data-lang="en" aria-current={lang === 'en' ? 'true' : undefined} class="rounded-full px-3 py-1.5 transition aria-[current]:bg-accent aria-[current]:text-on-accent">EN</a>
+  </div>
+
+  <main class="flex min-h-[100svh] items-end justify-end px-6 pb-28 text-right text-white md:px-14 md:pb-32">
+    <div class="max-w-5xl">
+      <p class="label text-[#f6e3cf] [text-shadow:0_1px_8px_rgb(0_0_0/.5)]">{p.eyebrow}</p>
+      <h1 class="display mt-4 text-5xl leading-[.98] font-light [text-shadow:0_2px_24px_rgb(0_0_0/.25)] md:text-7xl xl:text-8xl">{p.h1a}<br /><em>{p.h1b}</em></h1>
+      <p class="mt-6 ml-auto max-w-xl text-lg text-white/90">{p.lead}</p>
+    </div>
   </main>
+
+  {sheets.map((k, n) => {
+    const s = p.sections[n];
+    return (
+    <div id={k} class="sheet fixed inset-0 z-20 items-center justify-center px-3 pt-16 pb-24 md:pb-28" role="dialog" aria-modal="true" aria-label={p.nav[n]}>
+      <a href="#" aria-label={closeLabel} tabindex="-1" class="absolute inset-0 cursor-default bg-[#1b0f0b]/45 backdrop-blur-sm"></a>
+      <article class="panel glass relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] text-text shadow-2xl shadow-black/30">
+        <a href="#" aria-label={closeLabel} title={closeLabel} class="absolute top-3 right-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface/70 text-lg leading-none text-soft transition hover:bg-accent hover:text-on-accent">✕</a>
+        <div class="panel-scroll min-h-0 flex-1 overflow-y-auto px-7 py-8 md:px-11 md:py-10">
+          {s ? (<>
+            <img src={`${B}/img/${s.img}.jpg`} alt="" class="aspect-[16/9] w-full rounded-2xl object-cover" />
+            <h2 class="display mt-6 text-3xl font-semibold md:text-4xl">{s.h}</h2><p class="mt-3 leading-relaxed text-soft">{s.p}</p>
+            {s.href && <a href={B + s.href} class="mt-5 inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent">{s.cta}</a>}</>
+          ) : (<>
+            <h2 class="display text-3xl font-semibold md:text-4xl">{p.gallery}</h2>
+            <div class="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3">{gal.map((g) => <img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover" />)}</div>
+            <h3 class="display mt-8 text-2xl font-semibold">{p.where}</h3><p class="mt-2 text-soft">{p.whereP}</p></>)}
+        </div>
+      </article>
+    </div>);})}
+
+  <nav class="dock fixed bottom-4 left-1/2 z-30 flex w-[calc(100vw-1.5rem)] max-w-max -translate-x-1/2 justify-between gap-0.5 overflow-x-auto rounded-full p-1 shadow-xl shadow-black/20 [scrollbar-width:none] md:bottom-6 md:w-auto md:gap-1 md:p-1.5" aria-label="Menu">
+    {ids.map((k, n) => <a href={`#${k}`} class="rounded-full px-1.5 py-2.5 text-[.74rem] font-medium whitespace-nowrap text-text transition hover:bg-accent hover:text-on-accent min-[400px]:px-2.5 min-[400px]:text-[.8rem] md:px-4 md:text-sm"><span class="md:hidden">{p.navShort[n]}</span><span class="hidden md:inline">{p.nav[n]}</span></a>)}
+    <a href={home + '#book'} class="shrink-0 rounded-full bg-accent px-2.5 py-2.5 text-[.78rem] font-semibold whitespace-nowrap text-on-accent shadow-sm transition hover:bg-accent-hover md:px-5 md:text-sm"><span class="md:hidden">{c.bookNav}</span><span class="hidden md:inline">{p.book}</span></a>
+  </nav>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-lang]').forEach(function (a) { a.addEventListener('click', function (e) {
+        try { localStorage.setItem('lang', a.dataset.lang); } catch (x) {}
+        e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && location.hash) location.hash = ''; });
+    })();
+  </script>
 </body></html>

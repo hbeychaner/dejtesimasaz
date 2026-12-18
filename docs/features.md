@@ -12,7 +12,7 @@ A static website (no WordPress) with a small booking/voucher backend. Preview: h
 - **Single source of prices:** `site/src/data/treatments.json` feeds the cards, the booking form, the Cal.com setup script and search-engine data.
 - **About:** photo, text, and client reviews (`site/src/data/reviews.json` – the two reviews from the old site; optional "More reviews on Google" link via `googleUrl`).
 - **Studio:** photo gallery + "Studio U Marjánky" section (shared-studio intro and photos of the building, colleagues and nail salon), with a lightbox with a lightbox (click to enlarge, prev/next, thumbnails, keyboard, swipe, zoom – stays open while browsing).
-- **Studio page** `/studio/` and `/en/studio/`: Studio U Marjánky overview (massage, manicure & pedicure, cosmetics) with photos and address; no names or personal data of colleagues yet. Linked from the Studio panel, in the sitemap.
+- **Studio page** `/studio/` and `/en/studio/`: its own full page like the home page (nail-technician hero photo, bottom menu with Massage / Manicure & pedicure / Cosmetics / Studio popups, back link to the massage site). Studio U Marjánky overview (massage, manicure & pedicure, cosmetics) with photos and address; no names or personal data of colleagues yet. Linked from the Studio panel, in the sitemap.
 - **Contact:** address, phone, e-mail, map link, contraindications note.
 - **Privacy page** (cs/en) covering booking, Turnstile and vouchers.
 - **SEO/basics:** sitemap, robots, JSON-LD business data, Open Graph image, canonical address (bare domain, no www). The GitHub preview is `noindex`.
