@@ -95,6 +95,24 @@ export const studioText = {
   ] },
 };
 
+// "Studio U Marjánky" page (/studio/): services under one roof, no personal data about colleagues yet.
+export const studioPage = {
+  cs: { title: 'Studio U Marjánky', back: '← Zpět na web', lead: 'Pod jednou střechou na Břevnově v Praze 6 působí několik samostatných profesionálů z oblasti péče o tělo, krásy a relaxace.',
+    sections: [
+      { h: 'Masáže', img: 'dsc01458', p: 'Masérnu s vůní olejů a svíček sdílím s kolegou masérem, každý ji využíváme ve svých termínech. Přehled masáží, ceny a online objednání najdete na hlavní stránce.', cta: 'Masáže a ceník', href: '/#services' },
+      { h: 'Manikúra a pedikúra', img: 'dsc01900', p: 'V prostorné přední místnosti studia najdete manikúru a pedikúru v péči samostatné kolegyně.' },
+      { h: 'Kosmetika', img: 'dsc01487', p: 'Kosmetické ošetření má ve studiu vlastní klidnou místnost a vlastního odborníka.' },
+    ],
+    where: 'Kde nás najdete', whereP: 'Bělohorská 42, Praha 6 – Břevnov, minutu chůze od tramvajové zastávky Marjánka.', gallery: 'Ve studiu', book: 'Objednat masáž' },
+  en: { title: 'Studio U Marjánky', back: '← Back to the site', lead: 'In Břevnov, Prague 6, several independent professionals in body care, beauty and relaxation work under one roof.',
+    sections: [
+      { h: 'Massage', img: 'dsc01458', p: 'I share the massage room, scented with oils and candles, with a fellow massage therapist, and we each use it at our own times. See the treatments, prices and online booking on the main page.', cta: 'Massages & prices', href: '/en/#services' },
+      { h: 'Manicure and pedicure', img: 'dsc01900', p: 'The spacious front room of the studio is home to manicure and pedicure, run by an independent colleague.' },
+      { h: 'Cosmetics', img: 'dsc01487', p: 'Cosmetic treatments have their own quiet room in the studio and their own specialist.' },
+    ],
+    where: 'Find us', whereP: 'Bělohorská 42, Prague 6 – Břevnov, a minute’s walk from the Marjánka tram stop.', gallery: 'Inside the studio', book: 'Book a massage' },
+};
+
 export const t = {
   cs: {
     htmlLang: 'cs', title: 'Masáže Praha 6 – Tomáš Kubiena | Dejte si masáž',

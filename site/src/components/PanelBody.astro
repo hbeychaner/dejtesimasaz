@@ -33,6 +33,7 @@ const group = Object.fromEntries(treatments.groups.map((g) => [g.slug, g]));
 {kind === 'gallery' && (<>
   <h2 class="display text-3xl font-semibold md:text-4xl">{studioText[lang].h}</h2>
   <div class="mt-3 space-y-3 text-soft">{studioText[lang].p.map((p) => <p>{p}</p>)}</div>
+  <a href={B + (lang === 'cs' ? '/studio/' : '/en/studio/')} class="mt-3 inline-block text-sm font-semibold text-accent underline underline-offset-4">{lang === 'cs' ? 'Více o studiu a službách →' : 'More about the studio and its services →'}</a>
   <div class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">{gallery.map((g, i) => <button type="button" data-lb={i} aria-label={c.enlarge} class="group overflow-hidden rounded-xl"><img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.04]" /></button>)}</div>
   <div class="mt-2 grid grid-cols-2 gap-2 md:grid-cols-3">{studioPhotos.map((g, i) => <button type="button" data-lb={gallery.length + i} aria-label={c.enlarge} class="group overflow-hidden rounded-xl"><img src={`${B}/img/${g}.jpg`} alt="" loading="lazy" class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.04]" /></button>)}</div></>)}
 {kind === 'contact' && (<>
