@@ -10,7 +10,7 @@ const ids = ['massage', 'nails', 'cosmetics', 'studio'] as const;
 const sheets = [...ids];
 const closeLabel = lang === 'cs' ? 'Zavřít' : 'Close';
 const openRules = sheets.map((k) => `body:has(#${k}:target) nav a[href="#${k}"]{background:var(--color-accent);color:var(--color-on-accent)}`).join('\n');
-const bg = 'dsc01900';
+const bg = 'dsc01360';
 ---
 <!doctype html>
 <html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +21,7 @@ const bg = 'dsc01900';
 <link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /><link rel="apple-touch-icon" href={B + '/apple-touch-icon.png'} />
 <style is:global set:html={openRules}></style></head>
 <body class="relative min-h-[100svh] overflow-x-hidden">
-  <img src={`${B}/img/full/${bg}.jpg`} alt="" fetchpriority="high" style="object-position:50% 30%" class="fixed inset-0 -z-10 h-full w-full object-cover" />
+  <img src={`${B}/img/full/${bg}.jpg`} alt="" fetchpriority="high" style="object-position:50% 55%" class="fixed inset-0 -z-10 h-full w-full object-cover" />
   <div class="fixed inset-0 -z-10 bg-gradient-to-t from-[#2b1a10]/85 via-[#4a3020]/25 to-[#2b1a10]/35"></div>
   <div class="fixed inset-0 -z-10 bg-gradient-to-r from-[#2b1a10]/55 via-[#2b1a10]/10 to-transparent"></div>
 
