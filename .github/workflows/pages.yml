@@ -27,6 +27,9 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}
           PUBLIC_NOINDEX: "1"
+          # Public values (not secrets): the booking API and the Turnstile site key.
+          PUBLIC_BOOKING_API: https://dejtesimasaz-booking.dejtesimasaz-booking-api.workers.dev
+          PUBLIC_TURNSTILE_SITEKEY: 0x4AAAAAAG14l1192kO4QODS
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
