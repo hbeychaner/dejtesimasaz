@@ -1,0 +1,16 @@
+{
+  "_comment": "Client reviews shown in the About panel. These two were already published on the old site. Add or remove entries here. googleUrl: paste the link to his Google reviews page to show a 'More reviews on Google' link (leave empty to hide).",
+  "googleUrl": "",
+  "items": [
+    {
+      "name": "David Svoboda",
+      "cs": "Nejlepší masér, kterého znám. Vřele doporučuji všem, kteří chtějí opravdového profesionála. Vždy uleví od bolesti a zároveň si odpočinete – relax je zaručený.",
+      "en": "The best masseur I know. I highly recommend him to anyone who wants a true professional. He always relieves pain, and you relax at the same time – relaxation is guaranteed."
+    },
+    {
+      "name": "Michael W Everett",
+      "cs": "Tomáš je skvělý masér! Mám rád silný tlak a ten mi dává. Má velmi intuitivní dotek, který najde uzlíky v těle a instinktivně je uvolní. Zná mnoho technik a použije je podle toho, co tělo potřebuje. Vyzkoušel jsem za ta léta mnoho masérů, ale nikdo není tak dobrý jako Tomáš.",
+      "en": "Tomáš is such a great masseur! I like heavy pressure and he provides that. He has a very intuitive touch that will find the knots in your body and instinctively work them out. He knows many techniques and will include them in your massage in accordance with what your body needs. I’ve tried many masseurs over the years, and no one is as good as Tomáš."
+    }
+  ]
+}

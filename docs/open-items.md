@@ -35,6 +35,7 @@ Where an answer changes the site, the "Then" column says what I (Claude) will do
 | 2.3 🟡 | Breuss, honey, bamboo, kinesiotaping: prices and lengths so they become bookable (currently "on request") | |
 | 2.4 🟡 | Anything to add or remove from the list of 12 services? | |
 | 2.5 🟡 | Contraindications ("when massage isn't suitable") – approve wording | |
+| 2.6 🟡 | **Reviews**: the two on the site (David Svoboda, Michael W Everett) came from the old site – OK to keep with full names? Does he have a Google Business profile? (paste its reviews link into `reviews.json` → "More reviews on Google" appears.) Ask 3–5 happy clients for a short quote + permission | |
 
 ## 3. Booking rules (Cal.com)
 

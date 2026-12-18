@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import Brand from '../../components/Brand.astro';
 const api = import.meta.env.PUBLIC_BOOKING_API ?? '';
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -8,7 +9,7 @@ const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 <title>Poukazy – správa</title><link rel="icon" href={B + '/favicon.svg'} type="image/svg+xml" /></head>
 <body class="min-h-[100svh] bg-bg px-4 py-8 text-text" id="adm" data-api={api}>
   <main class="mx-auto max-w-xl">
-    <h1 class="display text-3xl font-semibold">Dárkové poukazy</h1>
+    <Brand href={B + '/'} tone="dark" /><h1 class="display mt-6 text-3xl font-semibold">Dárkové poukazy</h1>
     <p class="mt-1 text-sm text-soft">Vyhledejte poukaz podle kódu nebo jména a odečtěte uplatněnou částku.</p>
     <form id="login" class="mt-6 space-y-3 rounded-2xl border border-line bg-surface p-4">
       <label class="label block text-soft">Přístupový kód<input id="token" type="password" autocomplete="current-password" class="mt-1 w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-base normal-case tracking-normal" /></label>
